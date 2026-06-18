@@ -2,258 +2,273 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0C0C0B"/>
 <title>Юлія Співак — Фотограф · Суми</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:       #0C0C0B;
-  --bg2:      #111110;
-  --bg3:      #171614;
-  --white:    #FFFFFF;
-  --cream:    #F5F0E8;
-  --muted:    rgba(255,255,255,.45);
-  --faint:    rgba(255,255,255,.08);
-  --border:   rgba(255,255,255,.1);
-  --gold:     #C8A96E;
-  --gold2:    #E2C98A;
-  --gold-dim: rgba(200,169,110,.15);
-  --radius:   2px;
-  --ease:     cubic-bezier(.4,0,.2,1);
-  --dur:      .38s;
+/* ─────────────────────────────────────────
+   RESET + NO-TAP-HIGHLIGHT
+───────────────────────────────────────── */
+*,*::before,*::after{
+  box-sizing:border-box;margin:0;padding:0;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;
 }
-html{scroll-behavior:smooth;font-size:16px}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;line-height:1.6}
+/* allow text selection only in content areas */
+p,h1,h2,h3,h4,h5,li,span,label{-webkit-user-select:text;user-select:text}
+
+:root{
+  --bg:    #0C0C0B;
+  --bg2:   #111110;
+  --bg3:   #171614;
+  --white: #FFFFFF;
+  --muted: rgba(255,255,255,.45);
+  --faint: rgba(255,255,255,.06);
+  --bdr:   rgba(255,255,255,.1);
+  --gold:  #C8A96E;
+  --gold2: #E2C98A;
+  --gdim:  rgba(200,169,110,.14);
+  --ease:  cubic-bezier(.4,0,.2,1);
+  --dur:   .32s;
+  /* safe area insets for iPhone notch/home indicator */
+  --sai-t: env(safe-area-inset-top,   0px);
+  --sai-b: env(safe-area-inset-bottom, 0px);
+}
+
+html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);color:var(--white);
+  overflow-x:hidden;line-height:1.6;
+  /* prevent pull-to-refresh causing flash */
+  overscroll-behavior-y:none;
+}
 img{max-width:100%;display:block}
 a{text-decoration:none;color:inherit}
 ul{list-style:none}
-button,input,textarea,select{font-family:inherit}
+button,input,textarea,select{
+  font-family:inherit;
+  /* prevent iOS zoom on focus — minimum 16px */
+  font-size:16px;
+  border-radius:0;
+}
+button{cursor:pointer;border:none;background:none;-webkit-appearance:none}
 
-/* ── Scroll reveal ── */
-.sr{opacity:0;transform:translateY(32px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+/* ─── Scroll reveal ─── */
+.sr{opacity:0;transform:translateY(24px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
 .sr.in{opacity:1;transform:none}
-.sr-d1{transition-delay:.1s} .sr-d2{transition-delay:.2s}
-.sr-d3{transition-delay:.3s} .sr-d4{transition-delay:.4s}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}
+.d3{transition-delay:.24s}.d4{transition-delay:.32s}
 
-/* ── Layout ── */
-.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
-.section{padding:110px 0}
+/* ─── Layout ─── */
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.sec{padding:80px 0}
 
-/* ── Label ── */
+/* ─── Label chip ─── */
 .lbl{
   display:inline-flex;align-items:center;gap:10px;
-  font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:20px;
+  font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:18px;
 }
-.lbl::before{content:'';display:block;width:24px;height:1px;background:var(--gold)}
+.lbl::before{content:'';display:block;width:20px;height:1px;background:var(--gold)}
 
-/* ── Headings ── */
-.h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6.4rem);font-weight:300;line-height:1.0;letter-spacing:-.01em}
-.h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4.5vw,3.8rem);font-weight:300;line-height:1.1}
-.h3{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,2.5vw,1.9rem);font-weight:400;line-height:1.2}
+/* ─── Headings ─── */
+.h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,8vw,6rem);font-weight:300;line-height:1.0;letter-spacing:-.01em}
+.h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,5vw,3.6rem);font-weight:300;line-height:1.1}
+.h3{font-family:'Cormorant Garamond',serif;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:400;line-height:1.2}
 
-/* ══════════════════════════════════════
+/* ─── Buttons ─── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  min-height:52px;padding:0 32px;
+  transition:var(--dur) var(--ease);
+  -webkit-appearance:none;
+}
+.btn--gold{background:var(--gold);color:var(--bg)}
+.btn--gold:active{background:var(--gold2);transform:scale(.97)}
+@media(hover:hover){.btn--gold:hover{background:var(--gold2);transform:translateY(-2px)}}
+.btn--outline{background:transparent;border:1px solid var(--bdr);color:var(--muted)}
+.btn--outline:active{border-color:var(--white);color:var(--white);transform:scale(.97)}
+@media(hover:hover){.btn--outline:hover{border-color:var(--white);color:var(--white);transform:translateY(-2px)}}
+.btn svg{width:15px;height:15px;flex-shrink:0}
+
+/* ════════════════════════════════════════
    NAV
-═══════════════════════════════════════ */
+════════════════════════════════════════ */
 .nav{
   position:fixed;top:0;left:0;right:0;z-index:900;
-  padding:24px 0;
+  padding:calc(16px + var(--sai-t)) 0 16px;
   transition:padding var(--dur) var(--ease),background var(--dur) var(--ease);
 }
 .nav.s{
-  padding:14px 0;
-  background:rgba(12,12,11,.88);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
+  padding:12px 0;
+  background:rgba(12,12,11,.92);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bdr);
 }
-.nav__i{display:flex;align-items:center;justify-content:space-between}
+.nav__i{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .nav__logo{
-  font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;
-  letter-spacing:.06em;
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;
+  letter-spacing:.06em;flex-shrink:0;
 }
 .nav__logo span{color:var(--gold)}
-.nav__links{display:flex;gap:36px}
+.nav__links{display:flex;gap:28px}
 .nav__links a{
-  font-size:10.5px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;
+  font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
   color:var(--muted);transition:color var(--dur);
+  min-height:44px;display:flex;align-items:center;
 }
-.nav__links a:hover{color:var(--white)}
+@media(hover:hover){.nav__links a:hover{color:var(--white)}}
 .nav__book{
-  font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-  padding:11px 26px;border:1px solid var(--gold);color:var(--gold);
-  background:transparent;cursor:pointer;
-  transition:background var(--dur),color var(--dur),transform var(--dur);
+  font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  padding:10px 22px;min-height:40px;
+  border:1px solid var(--gold);color:var(--gold);background:transparent;
+  transition:var(--dur);flex-shrink:0;
 }
-.nav__book:hover{background:var(--gold);color:var(--bg);transform:translateY(-1px)}
-.nav__burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
-.nav__burger span{display:block;width:22px;height:1.5px;background:var(--white);transition:var(--dur) var(--ease)}
+@media(hover:hover){.nav__book:hover{background:var(--gold);color:var(--bg)}}
+.nav__book:active{background:var(--gold);color:var(--bg)}
 
-/* Mobile menu */
+/* burger */
+.nav__burger{
+  display:none;flex-direction:column;gap:5px;
+  min-width:44px;min-height:44px;
+  align-items:center;justify-content:center;
+}
+.nav__burger span{display:block;width:22px;height:1.5px;background:var(--white);transition:var(--dur) var(--ease);transform-origin:center}
+.nav__burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav__burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.nav__burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ─── Mobile overlay menu ─── */
 .mob{
   display:none;position:fixed;inset:0;z-index:890;
   background:var(--bg);
-  flex-direction:column;align-items:center;justify-content:center;gap:40px;
+  flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  padding-bottom:calc(80px + var(--sai-b));
 }
 .mob.on{display:flex}
 .mob a{
-  font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;
-  color:var(--muted);transition:color var(--dur);
+  font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;
+  color:rgba(255,255,255,.5);
+  min-height:56px;display:flex;align-items:center;
+  transition:color var(--dur);padding:0 40px;
 }
-.mob a:hover{color:var(--white)}
+.mob a:active,.mob a:hover{color:var(--white)}
+.mob a.cta{color:var(--gold)}
 .mob__x{
-  position:absolute;top:28px;right:28px;
-  font-size:2rem;line-height:1;color:var(--muted);
-  background:none;border:none;cursor:pointer;transition:color var(--dur);
+  position:absolute;top:calc(20px + var(--sai-t));right:20px;
+  min-width:44px;min-height:44px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;line-height:1;color:var(--muted);
 }
-.mob__x:hover{color:var(--white)}
 
-/* ══════════════════════════════════════
-   HERO
-═══════════════════════════════════════ */
+/* ════════════════════════════════════════
+   HERO  — mobile-first full-screen
+════════════════════════════════════════ */
 .hero{
-  position:relative;min-height:100vh;
-  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;
+  min-height:100svh; /* svh = small viewport height, more reliable on mobile */
+  display:flex;flex-direction:column;
   overflow:hidden;
 }
-/* left panel */
-.hero__left{
-  display:flex;flex-direction:column;justify-content:flex-end;
-  padding:0 0 80px 0;
-  position:relative;z-index:2;
-}
-.hero__kicker{margin-bottom:28px}
-.hero__title{margin-bottom:20px}
-.hero__title em{font-style:italic;color:var(--gold)}
-.hero__sub{
-  font-size:.92rem;color:var(--muted);line-height:1.85;
-  max-width:420px;margin-bottom:44px;
-}
-.hero__actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.hero__scroll{
-  position:absolute;bottom:32px;left:0;
-  display:flex;align-items:center;gap:12px;
-  font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
-  color:rgba(255,255,255,.25);
-}
-.hero__scroll::after{
-  content:'';display:block;width:48px;height:1px;background:rgba(255,255,255,.15);
-}
-
-/* right panel */
-.hero__right{
-  position:relative;overflow:hidden;
-}
-.hero__img{
+/* background photo area */
+.hero__bg{
   position:absolute;inset:0;
-  background:linear-gradient(160deg,#1e1b16 0%,#2a241c 50%,#1a1610 100%);
-  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#1e1b16 0%,#2a241c 55%,#181410 100%);
+  z-index:0;
 }
-.hero__ph{
-  display:flex;flex-direction:column;align-items:center;gap:16px;
-  color:rgba(255,255,255,.12);
+.hero__bg-ph{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;color:rgba(255,255,255,.1);
 }
-.hero__ph svg{width:64px;height:64px}
-.hero__ph p{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
-/* overlay gradient */
-.hero__right::before{
-  content:'';position:absolute;inset:0;z-index:1;
-  background:linear-gradient(to right,var(--bg) 0%,transparent 30%);
+.hero__bg-ph svg{width:60px;height:60px}
+.hero__bg-ph p{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase}
+/* gradient overlays */
+.hero__grad-b{
+  position:absolute;bottom:0;left:0;right:0;height:70%;z-index:1;
+  background:linear-gradient(to top,rgba(12,12,11,1) 0%,rgba(12,12,11,.7) 40%,transparent 100%);
   pointer-events:none;
 }
-.hero__right::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;z-index:1;height:240px;
-  background:linear-gradient(to top,var(--bg) 0%,transparent 100%);
+.hero__grad-r{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to right,rgba(12,12,11,.85) 0%,rgba(12,12,11,.4) 50%,transparent 100%);
   pointer-events:none;
 }
-/* floating badge */
-.hero__badge{
-  position:absolute;bottom:80px;left:-20px;z-index:3;
-  background:rgba(12,12,11,.92);border:1px solid var(--border);
-  backdrop-filter:blur(12px);
-  padding:18px 22px;display:flex;align-items:center;gap:14px;
-  min-width:240px;
+/* content over bg */
+.hero__content{
+  position:relative;z-index:2;
+  margin-top:auto;
+  padding:0 20px calc(120px + var(--sai-b));
+  max-width:600px;
 }
-.hero__badge-dot{
-  width:36px;height:36px;background:var(--gold-dim);border:1px solid var(--gold);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+.hero__sub{
+  font-size:.9rem;color:var(--muted);line-height:1.8;
+  max-width:400px;margin-bottom:32px;
 }
-.hero__badge-dot svg{width:16px;height:16px;color:var(--gold)}
-.hero__badge strong{display:block;font-size:.82rem;font-weight:600;color:var(--white)}
-.hero__badge span{font-size:.72rem;color:var(--muted)}
+.hero__actions{display:flex;gap:12px;flex-wrap:wrap}
 /* stats strip */
 .hero__stats{
-  position:absolute;bottom:0;left:0;right:0;z-index:3;
-  display:flex;background:rgba(17,17,16,.85);
-  border-top:1px solid var(--border);backdrop-filter:blur(12px);
+  position:absolute;bottom:calc(var(--sai-b));left:0;right:0;z-index:3;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(12,12,11,.88);
+  border-top:1px solid var(--bdr);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
 }
 .hero__stat{
-  flex:1;padding:20px 28px;border-right:1px solid var(--border);
+  padding:14px 16px;border-right:1px solid var(--bdr);text-align:center;
 }
 .hero__stat:last-child{border-right:none}
 .hero__stat-n{
-  font-family:'Cormorant Garamond',serif;font-size:2rem;
+  font-family:'Cormorant Garamond',serif;font-size:1.5rem;
   font-weight:400;color:var(--gold);line-height:1;
 }
-.hero__stat-l{font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.hero__stat-l{font-size:.58rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 
-/* ── Buttons ── */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  padding:16px 38px;border:none;cursor:pointer;
-  transition:var(--dur) var(--ease);
-}
-.btn--gold{background:var(--gold);color:var(--bg)}
-.btn--gold:hover{background:var(--gold2);transform:translateY(-2px)}
-.btn--outline{background:transparent;border:1px solid var(--border);color:var(--muted)}
-.btn--outline:hover{border-color:var(--white);color:var(--white);transform:translateY(-2px)}
-.btn svg{width:15px;height:15px}
-
-/* ══════════════════════════════════════
+/* ════════════════════════════════════════
    SERVICES
-═══════════════════════════════════════ */
+════════════════════════════════════════ */
 .services{background:var(--bg2)}
 .services__grid{
   display:grid;grid-template-columns:repeat(3,1fr);
-  gap:1px;background:var(--border);border:1px solid var(--border);
+  gap:1px;background:var(--bdr);border:1px solid var(--bdr);
 }
 .svc{
-  background:var(--bg2);padding:44px 36px;
-  transition:background var(--dur);cursor:default;
+  background:var(--bg2);padding:36px 28px;
   position:relative;overflow:hidden;
 }
-.svc::before{
+.svc::after{
   content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
   background:var(--gold);transform:scaleX(0);transform-origin:left;
   transition:transform .4s var(--ease);
 }
-.svc:hover::before{transform:scaleX(1)}
-.svc:hover{background:var(--bg3)}
+@media(hover:hover){.svc:hover::after{transform:scaleX(1)}}
 .svc__num{
-  font-family:'Cormorant Garamond',serif;font-size:3.5rem;
-  font-weight:300;color:rgba(200,169,110,.12);
-  line-height:1;margin-bottom:20px;
+  font-family:'Cormorant Garamond',serif;font-size:3rem;
+  font-weight:300;color:rgba(200,169,110,.1);
+  line-height:1;margin-bottom:16px;
 }
 .svc__icon{
-  width:48px;height:48px;background:var(--gold-dim);
+  width:44px;height:44px;background:var(--gdim);
   border:1px solid rgba(200,169,110,.2);
   display:flex;align-items:center;justify-content:center;
-  margin-bottom:20px;
+  margin-bottom:16px;
 }
-.svc__icon svg{width:22px;height:22px;color:var(--gold)}
+.svc__icon svg{width:20px;height:20px;color:var(--gold)}
 .svc__title{
-  font-family:'Cormorant Garamond',serif;font-size:1.5rem;
-  font-weight:400;color:var(--white);margin-bottom:10px;
+  font-family:'Cormorant Garamond',serif;font-size:1.35rem;
+  font-weight:400;color:var(--white);margin-bottom:8px;
 }
-.svc__text{font-size:.83rem;color:var(--muted);line-height:1.85}
+.svc__text{font-size:.82rem;color:var(--muted);line-height:1.8}
 
-/* ══════════════════════════════════════
+/* ════════════════════════════════════════
    ABOUT
-═══════════════════════════════════════ */
-.about__grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+════════════════════════════════════════ */
+.about__grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .about__img-wrap{position:relative}
 .about__img{
   width:100%;aspect-ratio:3/4;
@@ -261,402 +276,469 @@ button,input,textarea,select{font-family:inherit}
   display:flex;align-items:center;justify-content:center;
 }
 .about__img-ph{display:flex;flex-direction:column;align-items:center;gap:12px;color:rgba(255,255,255,.1)}
-.about__img-ph svg{width:48px;height:48px}
-.about__img-ph p{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+.about__img-ph svg{width:44px;height:44px}
+.about__img-ph p{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase}
 .about__accent{
-  position:absolute;bottom:-20px;right:-20px;
+  position:absolute;bottom:-16px;right:-16px;
   background:var(--gold);color:var(--bg);
-  padding:22px 28px;text-align:center;
+  padding:20px 24px;text-align:center;min-width:100px;
 }
 .about__accent strong{
   display:block;font-family:'Cormorant Garamond',serif;
-  font-size:2.6rem;font-weight:400;line-height:1;
+  font-size:2.4rem;font-weight:400;line-height:1;
 }
-.about__accent span{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
-.about__text p{font-size:.92rem;color:var(--muted);line-height:1.95;margin-bottom:16px}
+.about__accent span{font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.about__text p{font-size:.9rem;color:var(--muted);line-height:1.9;margin-bottom:14px}
 .about__facts{
   display:grid;grid-template-columns:1fr 1fr;gap:1px;
-  background:var(--border);border:1px solid var(--border);margin-top:36px;
+  background:var(--bdr);border:1px solid var(--bdr);margin-top:28px;
 }
-.about__fact{
-  background:var(--bg);padding:22px 24px;
-}
-.about__fact strong{display:block;font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:3px}
-.about__fact span{font-size:.78rem;color:var(--muted)}
+.about__fact{background:var(--bg);padding:18px 20px}
+.about__fact strong{display:block;font-size:.88rem;font-weight:600;color:var(--white);margin-bottom:2px}
+.about__fact span{font-size:.75rem;color:var(--muted)}
 
-/* ══════════════════════════════════════
+/* ════════════════════════════════════════
    HOW IT WORKS
-═══════════════════════════════════════ */
+════════════════════════════════════════ */
 .how{background:var(--bg2)}
 .how__steps{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
-  border:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--bdr);
   counter-reset:steps;
 }
 .step{
-  padding:44px 32px;border-right:1px solid var(--border);
-  position:relative;
-  counter-increment:steps;
+  padding:36px 28px;border-right:1px solid var(--bdr);
+  counter-increment:steps;position:relative;
 }
 .step:last-child{border-right:none}
 .step::before{
   content:counter(steps,'0');
   font-family:'Cormorant Garamond',serif;
-  font-size:4rem;font-weight:300;
-  color:rgba(200,169,110,.1);
-  line-height:1;display:block;margin-bottom:20px;
+  font-size:3.5rem;font-weight:300;
+  color:rgba(200,169,110,.08);
+  line-height:1;display:block;margin-bottom:16px;
 }
 .step__icon{
-  width:44px;height:44px;background:var(--gold-dim);
+  width:40px;height:40px;background:var(--gdim);
   border:1px solid rgba(200,169,110,.2);
   display:flex;align-items:center;justify-content:center;
-  margin-bottom:18px;
+  margin-bottom:14px;
 }
-.step__icon svg{width:20px;height:20px;color:var(--gold)}
-.step__title{font-size:.95rem;font-weight:600;color:var(--white);margin-bottom:10px}
-.step__text{font-size:.82rem;color:var(--muted);line-height:1.85}
-/* connector arrow */
-.step__arrow{
-  display:none;
-  position:absolute;right:-18px;top:50%;transform:translateY(-50%);
-  z-index:1;color:var(--gold);opacity:.3;
-}
+.step__icon svg{width:18px;height:18px;color:var(--gold)}
+.step__title{font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:8px}
+.step__text{font-size:.8rem;color:var(--muted);line-height:1.8}
 
-/* ══════════════════════════════════════
+/* ════════════════════════════════════════
    GALLERY
-═══════════════════════════════════════ */
-.gallery__tabs{
-  display:flex;gap:2px;margin-bottom:48px;
+════════════════════════════════════════ */
+.gtabs{
+  display:flex;gap:2px;margin-bottom:40px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding-bottom:2px;
 }
+.gtabs::-webkit-scrollbar{display:none}
 .gtab{
-  font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  padding:12px 26px;background:var(--faint);border:1px solid transparent;
-  color:var(--muted);cursor:pointer;transition:var(--dur);
+  font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  padding:12px 22px;min-height:44px;white-space:nowrap;
+  background:var(--faint);border:1px solid transparent;
+  color:var(--muted);flex-shrink:0;
+  transition:var(--dur);
 }
-.gtab.on{background:var(--gold-dim);border-color:rgba(200,169,110,.3);color:var(--gold)}
+.gtab.on{background:var(--gdim);border-color:rgba(200,169,110,.28);color:var(--gold)}
+.gtab:active{transform:scale(.97)}
+
 .gallery__grid{
   display:grid;
   grid-template-columns:repeat(12,1fr);
-  grid-auto-rows:200px;
-  gap:8px;
+  grid-auto-rows:190px;
+  gap:6px;
 }
-/* mosaic layout */
-.gi{background:var(--bg3);overflow:hidden;position:relative;cursor:pointer}
 .gi:nth-child(1){grid-column:span 5;grid-row:span 2}
-.gi:nth-child(2){grid-column:span 4;grid-row:span 1}
-.gi:nth-child(3){grid-column:span 3;grid-row:span 1}
-.gi:nth-child(4){grid-column:span 4;grid-row:span 1}
+.gi:nth-child(2){grid-column:span 4}
+.gi:nth-child(3){grid-column:span 3}
+.gi:nth-child(4){grid-column:span 4}
 .gi:nth-child(5){grid-column:span 3;grid-row:span 2}
-.gi:nth-child(6){grid-column:span 4;grid-row:span 1}
-.gi:nth-child(7){grid-column:span 5;grid-row:span 1}
-.gi:nth-child(8){grid-column:span 4;grid-row:span 1}
+.gi:nth-child(6){grid-column:span 4}
+.gi:nth-child(7){grid-column:span 5}
+.gi:nth-child(8){grid-column:span 4}
 
-.gi:hover .gi__ov{opacity:1}
-.gi__ov{
-  position:absolute;inset:0;
-  background:rgba(12,12,11,.6);
-  display:flex;align-items:center;justify-content:center;
-  opacity:0;transition:opacity var(--dur);
-}
-.gi__ov svg{width:28px;height:28px;color:var(--white)}
+.gi{background:var(--bg3);overflow:hidden;position:relative}
 .gi__ph{
   width:100%;height:100%;
   background:linear-gradient(145deg,#1a1710 0%,#252018 100%);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:10px;color:rgba(255,255,255,.08);
+  gap:8px;color:rgba(255,255,255,.07);
 }
-.gi__ph svg{width:32px;height:32px}
-.gi__ph p{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase}
-/* category tag on placeholder */
+.gi__ph svg{width:28px;height:28px}
+.gi__ph p{font-size:.55rem;letter-spacing:.18em;text-transform:uppercase}
 .gi__cat{
-  position:absolute;bottom:14px;left:14px;
-  font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-  padding:5px 12px;background:rgba(200,169,110,.15);
+  position:absolute;bottom:10px;left:10px;
+  font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 10px;
+  background:rgba(200,169,110,.12);
   border:1px solid rgba(200,169,110,.2);color:var(--gold);
 }
 
-.gallery__hidden{display:none}
-.gallery__hidden.on{display:grid}
-.gallery__grid.hidden{display:none}
-
-/* ══════════════════════════════════════
+/* ════════════════════════════════════════
    PRICING
-═══════════════════════════════════════ */
+════════════════════════════════════════ */
 .pricing{background:var(--bg2)}
-.pricing__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pricing__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .pkg{
-  border:1px solid var(--border);padding:44px 36px;
+  border:1px solid var(--bdr);padding:36px 28px;
   display:flex;flex-direction:column;
-  transition:border-color var(--dur),transform var(--dur);
   position:relative;overflow:hidden;
+  transition:border-color var(--dur),transform var(--dur);
 }
-.pkg:hover{border-color:rgba(200,169,110,.4);transform:translateY(-4px)}
+@media(hover:hover){.pkg:hover{border-color:rgba(200,169,110,.35);transform:translateY(-3px)}}
 .pkg--star{
-  border-color:rgba(200,169,110,.35);
-  background:linear-gradient(160deg,rgba(200,169,110,.06) 0%,transparent 60%);
+  border-color:rgba(200,169,110,.3);
+  background:linear-gradient(160deg,rgba(200,169,110,.05) 0%,transparent 55%);
 }
 .pkg__badge{
   position:absolute;top:0;right:0;
-  font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  padding:7px 16px;background:var(--gold);color:var(--bg);
+  font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:6px 14px;background:var(--gold);color:var(--bg);
 }
 .pkg__name{
-  font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:16px;
+  font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
 }
 .pkg__price{
-  font-family:'Cormorant Garamond',serif;font-size:3rem;
-  font-weight:300;color:var(--white);line-height:1;margin-bottom:6px;
+  font-family:'Cormorant Garamond',serif;font-size:2.6rem;
+  font-weight:300;color:var(--white);line-height:1;margin-bottom:4px;
 }
-.pkg__price span{font-size:1.2rem;vertical-align:super}
-.pkg__duration{font-size:.78rem;color:var(--muted);margin-bottom:28px}
-.pkg__divider{height:1px;background:var(--border);margin-bottom:28px}
-.pkg__features{display:flex;flex-direction:column;gap:12px;flex:1}
-.pkg__feature{
-  display:flex;align-items:flex-start;gap:10px;
-  font-size:.83rem;color:var(--muted);line-height:1.5;
+.pkg__price sup{font-size:1rem;vertical-align:super}
+.pkg__dur{font-size:.75rem;color:var(--muted);margin-bottom:22px}
+.pkg__div{height:1px;background:var(--bdr);margin-bottom:22px}
+.pkg__feats{display:flex;flex-direction:column;gap:10px;flex:1}
+.pkg__feat{
+  display:flex;align-items:flex-start;gap:9px;
+  font-size:.82rem;color:var(--muted);line-height:1.5;
 }
-.pkg__feature::before{
-  content:'';display:block;width:5px;height:5px;
+.pkg__feat::before{
+  content:'';display:block;width:4px;height:4px;
   border-radius:50%;background:var(--gold);
-  margin-top:7px;flex-shrink:0;
+  margin-top:8px;flex-shrink:0;
 }
-.pkg__cta{margin-top:32px}
+.pkg__cta{margin-top:26px}
 
-/* ══════════════════════════════════════
-   BOOKING — MAIN SELLING SECTION
-═══════════════════════════════════════ */
-.booking{
-  background:var(--bg);
-  position:relative;overflow:hidden;
-}
+/* ════════════════════════════════════════
+   BOOKING
+════════════════════════════════════════ */
+.booking{position:relative;overflow:hidden}
 .booking::before{
-  content:'';position:absolute;top:-200px;right:-200px;
-  width:700px;height:700px;
-  background:radial-gradient(circle,rgba(200,169,110,.07) 0%,transparent 65%);
+  content:'';position:absolute;top:-160px;right:-160px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(200,169,110,.06) 0%,transparent 65%);
   pointer-events:none;
 }
-.booking__grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
-.booking__info .h2{margin-bottom:20px}
-.booking__info p{font-size:.92rem;color:var(--muted);line-height:1.95;margin-bottom:36px}
-
-/* USP list */
-.usp{display:flex;flex-direction:column;gap:0}
+.booking__grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.booking__info .h2{margin-bottom:18px}
+.booking__info>p{font-size:.9rem;color:var(--muted);line-height:1.9;margin-bottom:28px}
+.usp{display:flex;flex-direction:column}
 .usp__item{
-  display:flex;gap:18px;padding:20px 0;
-  border-bottom:1px solid var(--border);
+  display:flex;gap:16px;padding:18px 0;
+  border-bottom:1px solid var(--bdr);
 }
 .usp__item:first-child{padding-top:0}
 .usp__item:last-child{border-bottom:none}
 .usp__icon{
-  width:40px;height:40px;background:var(--gold-dim);
+  width:38px;height:38px;background:var(--gdim);
   border:1px solid rgba(200,169,110,.2);
   display:flex;align-items:center;justify-content:center;flex-shrink:0;
 }
-.usp__icon svg{width:17px;height:17px;color:var(--gold)}
-.usp__text strong{display:block;font-size:.88rem;font-weight:600;color:var(--white);margin-bottom:3px}
-.usp__text span{font-size:.8rem;color:var(--muted);line-height:1.6}
+.usp__icon svg{width:16px;height:16px;color:var(--gold)}
+.usp__text strong{display:block;font-size:.86rem;font-weight:600;color:var(--white);margin-bottom:2px}
+.usp__text span{font-size:.78rem;color:var(--muted);line-height:1.6}
 
-/* form */
+/* form card */
 .bform{
-  background:var(--bg2);border:1px solid var(--border);
-  padding:48px 40px;
-  position:relative;
+  background:var(--bg2);border:1px solid var(--bdr);
+  padding:40px 32px;position:relative;
 }
 .bform::before{
   content:'';position:absolute;top:0;left:0;right:0;height:2px;
   background:linear-gradient(90deg,transparent,var(--gold),transparent);
 }
 .bform__title{
-  font-family:'Cormorant Garamond',serif;font-size:1.9rem;
-  font-weight:300;color:var(--white);margin-bottom:6px;
+  font-family:'Cormorant Garamond',serif;font-size:1.75rem;
+  font-weight:300;color:var(--white);margin-bottom:4px;
 }
-.bform__sub{font-size:.8rem;color:var(--muted);margin-bottom:32px}
-.fg{margin-bottom:18px}
+.bform__sub{font-size:.78rem;color:var(--muted);margin-bottom:26px}
+
+.fg{margin-bottom:16px}
 .fl{
-  display:block;font-size:.68rem;font-weight:600;
+  display:block;font-size:.65rem;font-weight:600;
   letter-spacing:.16em;text-transform:uppercase;
-  color:rgba(255,255,255,.35);margin-bottom:8px;
+  color:rgba(255,255,255,.32);margin-bottom:7px;
 }
 .fi,.fs,.ft{
-  width:100%;padding:14px 16px;
+  width:100%;padding:13px 14px;
   background:rgba(255,255,255,.04);
-  border:1px solid var(--border);
-  color:var(--white);font-size:.88rem;
-  outline:none;appearance:none;
+  border:1px solid var(--bdr);
+  color:var(--white);
+  /* 16px prevents iOS zoom — do NOT lower */
+  font-size:16px;line-height:1.5;
+  outline:none;appearance:none;-webkit-appearance:none;
   transition:border-color var(--dur);
+  border-radius:0;
 }
 .fi::placeholder,.ft::placeholder{color:rgba(255,255,255,.2)}
 .fi:focus,.fs:focus,.ft:focus{border-color:var(--gold)}
-.fs{background-color:var(--bg)}
+.fs{background-color:var(--bg);color:var(--white)}
 option{background:var(--bg);color:var(--white)}
-.ft{resize:vertical;min-height:90px}
-.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-/* date picker */
-.date-grid{
-  display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:0;
-}
-.d-head{
-  font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
-  color:rgba(255,255,255,.2);text-align:center;padding:4px 0;
-}
-.d-cell{
-  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
-  font-size:.8rem;color:var(--muted);cursor:pointer;
-  border:1px solid transparent;transition:var(--dur);
-  border-radius:1px;
-}
-.d-cell:hover{border-color:var(--gold);color:var(--white)}
-.d-cell.sel{background:var(--gold);color:var(--bg);font-weight:600}
-.d-cell.empty{cursor:default;pointer-events:none}
-.d-cell.taken{color:rgba(255,255,255,.18);cursor:not-allowed;text-decoration:line-through}
+.ft{resize:vertical;min-height:80px}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* calendar */
+.d-wrap{border:1px solid var(--bdr);padding:14px;background:rgba(255,255,255,.02)}
 .d-nav{
   display:flex;align-items:center;justify-content:space-between;
   margin-bottom:10px;
 }
-.d-nav button{
-  background:none;border:none;color:var(--muted);cursor:pointer;
-  font-size:1.1rem;padding:4px 8px;transition:color var(--dur);
+.d-nav-btn{
+  min-width:44px;min-height:44px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--muted);
+  transition:color var(--dur);
 }
-.d-nav button:hover{color:var(--white)}
+.d-nav-btn:active,.d-nav-btn:hover{color:var(--white)}
 .d-nav span{font-size:.82rem;font-weight:500;color:var(--white)}
+.d-heads{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:3px;margin-bottom:3px;
+}
+.d-hd{
+  font-size:.6rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,.18);text-align:center;padding:4px 0;
+}
+.date-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dc{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  font-size:.82rem;color:var(--muted);
+  border:1px solid transparent;
+  min-height:36px;
+  transition:var(--dur);
+}
+.dc.clickable{cursor:pointer}
+.dc.clickable:active{border-color:var(--gold);color:var(--white);background:var(--gdim)}
+@media(hover:hover){.dc.clickable:hover{border-color:var(--gold);color:var(--white)}}
+.dc.sel{background:var(--gold)!important;color:var(--bg)!important;font-weight:600;border-color:transparent!important}
+.dc.past,.dc.taken{color:rgba(255,255,255,.15);cursor:default;text-decoration:line-through}
+.dc.empty{cursor:default}
+
 /* consent */
-.ck{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin-bottom:22px}
+.ck{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin-bottom:20px;padding:4px 0}
 .ck input{display:none}
 .ck-box{
-  width:16px;height:16px;flex-shrink:0;
-  border:1.5px solid var(--border);margin-top:2px;
-  display:flex;align-items:center;justify-content:center;transition:var(--dur);
+  width:18px;height:18px;flex-shrink:0;
+  border:1.5px solid var(--bdr);margin-top:2px;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--dur);
 }
 .ck input:checked+.ck-box{background:var(--gold);border-color:var(--gold)}
 .ck input:checked+.ck-box::after{
-  content:'';width:8px;height:5px;border:1.5px solid var(--bg);
-  border-top:none;border-right:none;transform:rotate(-45deg) translateY(-1px);
+  content:'';width:9px;height:5px;border:2px solid var(--bg);
+  border-top:none;border-right:none;transform:rotate(-46deg) translateY(-1px);
 }
-.ck-txt{font-size:.77rem;color:var(--muted);line-height:1.6}
-/* success */
-.suc{display:none;text-align:center;padding:40px 16px}
-.suc svg{width:56px;height:56px;color:var(--gold);margin:0 auto 16px}
-.suc h4{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;margin-bottom:8px}
-.suc p{font-size:.85rem;color:var(--muted)}
+.ck-txt{font-size:.77rem;color:var(--muted);line-height:1.6;-webkit-user-select:text;user-select:text}
 
-/* ══════════════════════════════════════
+/* success */
+.suc{display:none;text-align:center;padding:48px 16px}
+.suc svg{width:52px;height:52px;color:var(--gold);margin:0 auto 14px}
+.suc h4{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;margin-bottom:8px}
+.suc p{font-size:.84rem;color:var(--muted);line-height:1.8}
+
+/* ════════════════════════════════════════
    FAQ
-═══════════════════════════════════════ */
-.faq__inner{max-width:780px;margin:0 auto}
-.fq{border-bottom:1px solid var(--border);cursor:pointer}
-.fq:first-child{border-top:1px solid var(--border)}
+════════════════════════════════════════ */
+.faq__inner{max-width:740px;margin:0 auto}
+.fq{border-bottom:1px solid var(--bdr);cursor:pointer}
+.fq:first-child{border-top:1px solid var(--bdr)}
 .fq__q{
-  display:flex;justify-content:space-between;align-items:center;gap:20px;
-  padding:22px 0;font-size:.93rem;font-weight:500;color:var(--white);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:20px 0;
+  font-size:.9rem;font-weight:500;color:var(--white);
+  min-height:60px;
   transition:color var(--dur);
 }
-.fq:hover .fq__q{color:var(--gold)}
+.fq:active .fq__q,.fq.op .fq__q{color:var(--gold)}
 .fq__ico{
   width:22px;height:22px;flex-shrink:0;
   color:var(--muted);transition:transform var(--dur),color var(--dur);
 }
 .fq.op .fq__ico{transform:rotate(45deg);color:var(--gold)}
 .fq__a{
-  display:none;padding:0 0 20px;
-  font-size:.85rem;color:var(--muted);line-height:1.9;
+  display:none;padding:0 0 18px;
+  font-size:.84rem;color:var(--muted);line-height:1.9;
 }
 .fq.op .fq__a{display:block}
 
-/* ══════════════════════════════════════
+/* ════════════════════════════════════════
    FOOTER
-═══════════════════════════════════════ */
+════════════════════════════════════════ */
 .footer{
-  background:var(--bg2);
-  border-top:1px solid var(--border);
-  padding:56px 0 36px;
+  background:var(--bg2);border-top:1px solid var(--bdr);
+  padding:48px 0 calc(32px + var(--sai-b));
 }
 .footer__top{
   display:flex;align-items:flex-start;justify-content:space-between;
-  padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--border);
-  gap:32px;flex-wrap:wrap;
+  padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--bdr);
+  gap:28px;flex-wrap:wrap;
 }
-.footer__logo{
-  font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;
-}
+.footer__logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300}
 .footer__logo span{color:var(--gold)}
-.footer__tagline{font-size:.78rem;color:var(--muted);margin-top:6px}
-.footer__col h5{
-  font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:16px;
-}
-.footer__col a{
-  display:block;font-size:.83rem;color:var(--muted);
-  margin-bottom:10px;transition:color var(--dur);
-}
-.footer__col a:hover{color:var(--white)}
-.footer__social{display:flex;gap:10px;margin-top:8px}
-.footer__soc{
-  width:36px;height:36px;background:var(--faint);border:1px solid var(--border);
+.footer__tagline{font-size:.75rem;color:var(--muted);margin-top:5px}
+.footer__social{display:flex;gap:8px;margin-top:14px}
+.fsoc{
+  width:38px;height:38px;background:var(--faint);border:1px solid var(--bdr);
   display:flex;align-items:center;justify-content:center;
   transition:var(--dur);
 }
-.footer__soc svg{width:16px;height:16px;color:var(--muted);transition:color var(--dur)}
-.footer__soc:hover{border-color:var(--gold);background:var(--gold-dim)}
-.footer__soc:hover svg{color:var(--gold)}
+.fsoc svg{width:15px;height:15px;color:var(--muted);transition:color var(--dur)}
+.fsoc:active,.fsoc:hover{border-color:var(--gold);background:var(--gdim)}
+.fsoc:active svg,.fsoc:hover svg{color:var(--gold)}
+.footer__col h5{
+  font-size:.64rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+.footer__col a{
+  display:block;font-size:.82rem;color:var(--muted);
+  margin-bottom:9px;min-height:36px;display:flex;align-items:center;
+  transition:color var(--dur);
+}
+.footer__col a:active,.footer__col a:hover{color:var(--white)}
 .footer__bottom{
   display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:12px;
-  font-size:.74rem;color:rgba(255,255,255,.2);
+  flex-wrap:wrap;gap:8px;
+  font-size:.72rem;color:rgba(255,255,255,.18);
 }
 
-/* ══════════════════════════════════════
-   RESPONSIVE
-═══════════════════════════════════════ */
-@media(max-width:1024px){
-  .services__grid{grid-template-columns:repeat(2,1fr)}
-  .how__steps{grid-template-columns:repeat(2,1fr)}
-  .step:nth-child(2){border-right:none}
-  .step{border-bottom:1px solid var(--border)}
-  .step:nth-child(3),.step:nth-child(4){border-bottom:none}
-  .pricing__grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
-  .gallery__grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:160px}
-  .gi:nth-child(1){grid-column:span 3;grid-row:span 2}
-  .gi:nth-child(2){grid-column:span 3;grid-row:span 1}
-  .gi:nth-child(3){grid-column:span 3;grid-row:span 1}
-  .gi:nth-child(4){grid-column:span 3;grid-row:span 1}
-  .gi:nth-child(5){grid-column:span 3;grid-row:span 2}
-  .gi:nth-child(6){grid-column:span 3;grid-row:span 1}
-  .gi:nth-child(7){grid-column:span 6;grid-row:span 1}
-  .gi:nth-child(8){grid-column:span 6;grid-row:span 1}
+/* ════════════════════════════════════════
+   MOBILE BOTTOM CTA BAR
+════════════════════════════════════════ */
+.bottom-cta{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:800;
+  background:rgba(12,12,11,.94);
+  border-top:1px solid var(--bdr);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  padding:12px 16px calc(12px + var(--sai-b));
+  gap:10px;
+  align-items:center;
 }
+.bottom-cta a,.bottom-cta button{flex:1;text-align:center}
+.bottom-cta__inst{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);min-height:52px;
+  border:1px solid var(--bdr);
+  transition:var(--dur);
+}
+.bottom-cta__inst:active{color:var(--white);border-color:rgba(255,255,255,.25)}
+.bottom-cta__inst svg{width:14px;height:14px;flex-shrink:0}
+
+/* ════════════════════════════════════════
+   DESKTOP — ≥ 861px
+════════════════════════════════════════ */
+@media(min-width:861px){
+  .wrap{padding:0 28px}
+  .sec{padding:100px 0}
+  .nav{padding:calc(22px + var(--sai-t)) 0 22px}
+  .hero__content{padding-bottom:calc(90px + var(--sai-b))}
+  .hero__stats{grid-template-columns:repeat(4,1fr)}
+  .hero__stat-n{font-size:2rem}
+  .hero__stat-l{font-size:.65rem}
+}
+
+/* ════════════════════════════════════════
+   TABLET 601–860
+════════════════════════════════════════ */
 @media(max-width:860px){
-  .section{padding:72px 0}
-  .hero{grid-template-columns:1fr}
-  .hero__right{height:55vw;min-height:280px;position:relative}
-  .hero__left{padding-bottom:60px;padding-top:120px}
-  .hero__stats{position:relative;flex-wrap:wrap}
-  .hero__stat{min-width:50%}
-  .about__grid{grid-template-columns:1fr;gap:56px}
-  .about__accent{right:0;bottom:-16px}
-  .booking__grid{grid-template-columns:1fr;gap:56px}
   .nav__links{display:none}
   .nav__book{display:none}
   .nav__burger{display:flex}
+  .services__grid{grid-template-columns:repeat(2,1fr)}
+  .about__grid{grid-template-columns:1fr;gap:40px}
+  .about__img{aspect-ratio:16/9}
+  .about__accent{bottom:0;right:0}
+  .how__steps{grid-template-columns:repeat(2,1fr)}
+  .step:nth-child(2){border-right:none}
+  .step:nth-child(1),.step:nth-child(2){border-bottom:1px solid var(--bdr)}
+  .step:nth-child(3),.step:nth-child(4){border-bottom:none}
+  .pricing__grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  .booking__grid{grid-template-columns:1fr;gap:40px}
   .footer__top{flex-direction:column}
+  .bottom-cta{display:flex}
+  /* push footer content above bottom bar */
+  .footer{padding-bottom:calc(88px + var(--sai-b))}
+  /* scroll reveal: reduce delay on mobile */
+  .d1,.d2,.d3,.d4{transition-delay:0s}
+  /* gallery smaller rows */
+  .gallery__grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:150px}
+  .gi:nth-child(1){grid-column:span 3;grid-row:span 2}
+  .gi:nth-child(2){grid-column:span 3}
+  .gi:nth-child(3){grid-column:span 3}
+  .gi:nth-child(4){grid-column:span 3}
+  .gi:nth-child(5){grid-column:span 3;grid-row:span 2}
+  .gi:nth-child(6){grid-column:span 3}
+  .gi:nth-child(7){grid-column:span 6}
+  .gi:nth-child(8){grid-column:span 6}
 }
-@media(max-width:600px){
+
+/* ════════════════════════════════════════
+   PHONE  ≤ 480
+════════════════════════════════════════ */
+@media(max-width:480px){
   .wrap{padding:0 16px}
-  .section{padding:56px 0}
+  .sec{padding:56px 0}
+
+  /* hero full screen */
+  .hero__content{padding:0 16px calc(100px + var(--sai-b))}
+  .hero__sub{font-size:.85rem}
+  .hero__actions .btn{flex:1;padding:0 16px}
+  .hero__stats{grid-template-columns:repeat(2,1fr)}
+  .hero__stat:nth-child(2){border-right:none}
+  .hero__stat:nth-child(3){border-right:1px solid var(--bdr)}
+  .hero__stat:nth-child(1),.hero__stat:nth-child(2){border-bottom:1px solid var(--bdr)}
+
+  /* services 1 col */
   .services__grid{grid-template-columns:1fr}
+  .svc{padding:28px 20px}
+
+  /* about */
+  .about__img{aspect-ratio:4/3}
+  .about__accent{position:static;display:inline-flex;gap:10px;align-items:center;padding:12px 20px;margin-top:12px}
+  .about__accent strong{font-size:1.6rem}
+  .about__facts{grid-template-columns:1fr 1fr}
+
+  /* how 1 col */
   .how__steps{grid-template-columns:1fr}
-  .step{border-right:none!important;border-bottom:1px solid var(--border)!important}
+  .step{border-right:none!important;border-bottom:1px solid var(--bdr)!important}
   .step:last-child{border-bottom:none!important}
-  .fg-row{grid-template-columns:1fr}
-  .hero__stats{flex-direction:column}
-  .hero__stat{border-right:none;border-bottom:1px solid var(--border)}
-  .hero__stat:last-child{border-bottom:none}
-  .gallery__grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}
+  .step{padding:28px 20px}
+
+  /* gallery 2 col */
+  .gallery__grid{grid-template-columns:1fr 1fr;grid-auto-rows:130px}
   .gi:nth-child(1){grid-column:span 2;grid-row:span 2}
-  .gi:nth-child(2){grid-column:span 1;grid-row:span 1}
-  .gi:nth-child(3){grid-column:span 1;grid-row:span 1}
-  .gi:nth-child(n+4){grid-column:span 1;grid-row:span 1}
-  .bform{padding:32px 22px}
+  .gi:nth-child(n+2){grid-column:span 1;grid-row:span 1}
+
+  /* pricing */
+  .pkg{padding:28px 20px}
+
+  /* booking form */
+  .bform{padding:28px 16px}
+  .fg-row{grid-template-columns:1fr}
+  .bform__title{font-size:1.45rem}
+
+  /* calendar cells bigger touch targets */
+  .dc{min-height:40px;font-size:.9rem}
+
+  /* footer */
+  .footer__col{width:100%}
+  .footer__bottom{flex-direction:column;text-align:center}
 }
 </style>
 </head>
@@ -666,186 +748,142 @@ option{background:var(--bg);color:var(--white)}
 <nav class="nav" id="nav">
   <div class="wrap">
     <div class="nav__i">
-      <a href="#" class="nav__logo">Юлія <span>Співак</span></a>
-      <div class="nav__links">
+      <a href="#top" class="nav__logo">Юлія <span>Співак</span></a>
+      <nav class="nav__links" aria-label="Основне меню">
         <a href="#services">Послуги</a>
         <a href="#gallery">Портфоліо</a>
         <a href="#pricing">Ціни</a>
         <a href="#booking">Запис</a>
         <a href="#faq">FAQ</a>
-      </div>
-      <button class="nav__book btn" onclick="scrollToBooking()">Забронювати зйомку</button>
-      <button class="nav__burger" id="burger" aria-label="Меню">
+      </nav>
+      <button class="nav__book btn" onclick="gotoBooking()">Забронювати</button>
+      <button class="nav__burger" id="burger" aria-label="Відкрити меню" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 </nav>
 
-<!-- Mobile menu -->
-<div class="mob" id="mob">
-  <button class="mob__x" id="mobx">&times;</button>
+<!-- ── Mobile overlay menu ── -->
+<div class="mob" id="mob" role="dialog" aria-modal="true" aria-label="Мобільне меню">
+  <button class="mob__x" id="mobx" aria-label="Закрити меню">&times;</button>
   <a href="#services"  onclick="cm()">Послуги</a>
   <a href="#gallery"   onclick="cm()">Портфоліо</a>
   <a href="#pricing"   onclick="cm()">Ціни</a>
-  <a href="#booking"   onclick="cm()" style="color:var(--gold)">Забронювати</a>
+  <a href="#about"     onclick="cm()">Про мене</a>
   <a href="#faq"       onclick="cm()">FAQ</a>
+  <a href="#booking"   onclick="cm()" class="cta">Забронювати →</a>
 </div>
 
 <!-- ══════ HERO ══════ -->
 <section class="hero" id="top">
-  <div class="wrap" style="display:contents">
-    <div class="hero__left wrap" style="padding-top:0;padding-bottom:0">
-      <div style="padding:0 28px 80px">
-        <div class="hero__kicker sr">
-          <span class="lbl">Фотограф · Суми та область</span>
-        </div>
-        <h1 class="h1 hero__title sr sr-d1">
-          Юлія<br/><em>Співак</em>
-        </h1>
-        <p class="hero__sub sr sr-d2">
-          Фотограф подій, індивідуальних та сімейних<br/>
-          історій. Обробка фото до 5 днів.
-        </p>
-        <div class="hero__actions sr sr-d3">
-          <button class="btn btn--gold" onclick="scrollToBooking()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Забронювати дату
-          </button>
-          <a href="#gallery" class="btn btn--outline">Переглянути роботи</a>
-        </div>
-        <div class="hero__scroll sr sr-d4">Гортати вниз</div>
-      </div>
+  <!-- BG placeholder (replace with <img> or background-image) -->
+  <div class="hero__bg">
+    <div class="hero__bg-ph">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+      <p>Ваше найкраще фото</p>
     </div>
-    <div class="hero__right">
-      <div class="hero__img">
-        <!-- Replace with actual hero photo -->
-        <div class="hero__ph">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-            <circle cx="12" cy="13" r="4"/>
-          </svg>
-          <p>Ваше найкраще фото</p>
-        </div>
-      </div>
-      <!-- Badge -->
-      <div class="hero__badge sr sr-d3">
-        <div class="hero__badge-dot">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <div>
-          <strong>Обробка до 5 днів</strong>
-          <span>Отримуєте готові фото швидко</span>
-        </div>
-      </div>
-      <!-- Stats -->
-      <div class="hero__stats sr sr-d4">
-        <div class="hero__stat">
-          <div class="hero__stat-n">5</div>
-          <div class="hero__stat-l">Років роботи</div>
-        </div>
-        <div class="hero__stat">
-          <div class="hero__stat-n">5 днів</div>
-          <div class="hero__stat-l">Обробка фото</div>
-        </div>
-        <div class="hero__stat">
-          <div class="hero__stat-n">Суми</div>
-          <div class="hero__stat-l">та область</div>
-        </div>
-        <div class="hero__stat">
-          <div class="hero__stat-n">Online</div>
-          <div class="hero__stat-l">Галерея клієнта</div>
-        </div>
-      </div>
+  </div>
+  <div class="hero__grad-r"></div>
+  <div class="hero__grad-b"></div>
+
+  <!-- Text content -->
+  <div class="hero__content">
+    <div class="sr"><span class="lbl">Фотограф · Суми та область</span></div>
+    <h1 class="h1 sr d1" style="margin-bottom:16px">Юлія<br/><em style="font-style:italic;color:var(--gold)">Співак</em></h1>
+    <p class="hero__sub sr d2">
+      Фотограф подій, індивідуальних<br/>та сімейних історій.<br/>Обробка фото до&nbsp;5&nbsp;днів.
+    </p>
+    <div class="hero__actions sr d3">
+      <button class="btn btn--gold" onclick="gotoBooking()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Забронювати дату
+      </button>
+      <a href="#gallery" class="btn btn--outline">Мої роботи</a>
+    </div>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="hero__stats sr d4">
+    <div class="hero__stat">
+      <div class="hero__stat-n">5</div>
+      <div class="hero__stat-l">Років досвіду</div>
+    </div>
+    <div class="hero__stat">
+      <div class="hero__stat-n">5 днів</div>
+      <div class="hero__stat-l">Обробка</div>
+    </div>
+    <div class="hero__stat">
+      <div class="hero__stat-n">Суми</div>
+      <div class="hero__stat-l">та область</div>
+    </div>
+    <div class="hero__stat">
+      <div class="hero__stat-n">Online</div>
+      <div class="hero__stat-l">Галерея</div>
     </div>
   </div>
 </section>
 
 <!-- ══════ SERVICES ══════ -->
-<section class="section services" id="services">
+<section class="sec services" id="services">
   <div class="wrap">
-    <div class="section-header sr" style="margin-bottom:56px;max-width:560px">
+    <div class="sr" style="max-width:520px;margin-bottom:44px">
       <span class="lbl">Що я фотографую</span>
-      <h2 class="h2" style="margin-bottom:12px">Послуги</h2>
-      <p style="font-size:.88rem;color:var(--muted);line-height:1.9">Кожна подія — це унікальна історія. Я фіксую живі емоції та справжні моменти.</p>
+      <h2 class="h2" style="margin-bottom:10px">Послуги</h2>
+      <p style="font-size:.86rem;color:var(--muted);line-height:1.85">Кожна подія — унікальна історія. Фіксую живі емоції та справжні моменти.</p>
     </div>
     <div class="services__grid">
       <div class="svc sr">
         <div class="svc__num">01</div>
-        <div class="svc__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-          </svg>
-        </div>
-        <h3 class="svc__title">Весілля</h3>
-        <p class="svc__text">Повний супровід вашого дня. Від ранкових зборів до вечірньої програми. Кожен погляд, кожна сльоза радості.</p>
+        <div class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="svc__title">Весілля</div>
+        <p class="svc__text">Повний супровід дня — від ранкових зборів до вечірньої програми. Кожен погляд та сльоза радості.</p>
       </div>
-      <div class="svc sr sr-d1">
+      <div class="svc sr d1">
         <div class="svc__num">02</div>
-        <div class="svc__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-        </div>
-        <h3 class="svc__title">Випускні</h3>
-        <p class="svc__text">Незабутній день, який треба зберегти. Групові та індивідуальні портрети, емоції та щирі моменти.</p>
+        <div class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="svc__title">Випускні</div>
+        <p class="svc__text">Незабутній день, який треба зберегти. Групові та індивідуальні портрети, щирі моменти.</p>
       </div>
-      <div class="svc sr sr-d2">
+      <div class="svc sr d2">
         <div class="svc__num">03</div>
-        <div class="svc__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-          </svg>
-        </div>
-        <h3 class="svc__title">Індивідуальні зйомки</h3>
-        <p class="svc__text">Портретна та lifestyle-фотографія. Для оновлення Instagram, особистого архіву або просто на пам'ять.</p>
+        <div class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="svc__title">Індивідуальні</div>
+        <p class="svc__text">Портрет та lifestyle-фото. Для Instagram, особистого архіву або просто на пам'ять.</p>
       </div>
-      <div class="svc sr sr-d1">
+      <div class="svc sr d1">
         <div class="svc__num">04</div>
-        <div class="svc__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
-        </div>
-        <h3 class="svc__title">Сімейні історії</h3>
-        <p class="svc__text">Теплі та природні сімейні зйомки — вдома, в парку або на природі. Справжні емоції без постановки.</p>
+        <div class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="svc__title">Сімейні зйомки</div>
+        <p class="svc__text">Теплі та природні — вдома, в парку або на природі. Справжні емоції без постановки.</p>
       </div>
-      <div class="svc sr sr-d2">
+      <div class="svc sr d2">
         <div class="svc__num">05</div>
-        <div class="svc__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/>
-          </svg>
-        </div>
-        <h3 class="svc__title">Хрещення та події</h3>
-        <p class="svc__text">Дні народження, хрестини, корпоративи та будь-які важливі події. Зберігаю ваші спогади назавжди.</p>
+        <div class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg></div>
+        <div class="svc__title">Хрещення та події</div>
+        <p class="svc__text">Дні народження, хрестини, корпоративи та інші важливі події. Зберігаю спогади назавжди.</p>
       </div>
-      <div class="svc sr sr-d3">
+      <div class="svc sr d3">
         <div class="svc__num">06</div>
-        <div class="svc__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-          </svg>
-        </div>
-        <h3 class="svc__title">Онлайн-галерея</h3>
-        <p class="svc__text">Готові фото передаю через персональну онлайн-галерею — зручно, швидко, без пересилання архівів.</p>
+        <div class="svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div class="svc__title">Онлайн-галерея</div>
+        <p class="svc__text">Готові фото передаю через персональну онлайн-галерею — зручно й без архівів у чатах.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ══════ ABOUT ══════ -->
-<section class="section" id="about">
+<section class="sec" id="about">
   <div class="wrap">
     <div class="about__grid">
       <div class="about__img-wrap sr">
-        <!-- Replace with actual photo -->
         <div class="about__img">
           <div class="about__img-ph">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <p>Ваше фото</p>
           </div>
         </div>
@@ -854,37 +892,21 @@ option{background:var(--bg);color:var(--white)}
           <span>Років досвіду</span>
         </div>
       </div>
-      <div class="sr sr-d1">
+      <div class="sr d1">
         <span class="lbl">Про мене</span>
-        <h2 class="h2" style="margin-bottom:20px">Юлія Співак —<br/>фотограф з душею</h2>
+        <h2 class="h2" style="margin-bottom:18px">Юлія Співак —<br/>фотограф з душею</h2>
         <div class="about__text">
-          <p>
-            Я фотографую події, сімейні та індивідуальні історії в Сумах та Сумській області. Для мене фотографія — це не просто знімки, це збережені емоції та справжні моменти, до яких хочеться повертатися знову і знову.
-          </p>
-          <p>
-            Обробляю фотографії протягом 5 робочих днів та передаю через зручну онлайн-галерею — ніяких довгих очікувань та незручних архівів.
-          </p>
+          <p>Я фотографую події, сімейні та індивідуальні історії в Сумах та Сумській області. Фотографія для мене — це збережені емоції та справжні моменти, до яких хочеться повертатися знову і знову.</p>
+          <p>Обробляю фото протягом 5 робочих днів та передаю через онлайн-галерею — жодних довгих очікувань та незручних архівів.</p>
         </div>
         <div class="about__facts">
-          <div class="about__fact">
-            <strong>Суми та область</strong>
-            <span>Виїжджаю на зйомки</span>
-          </div>
-          <div class="about__fact">
-            <strong>До 5 днів</strong>
-            <span>Обробка фотографій</span>
-          </div>
-          <div class="about__fact">
-            <strong>Online-галерея</strong>
-            <span>Зручна передача фото</span>
-          </div>
-          <div class="about__fact">
-            <strong>Онлайн-запис</strong>
-            <span>Бронюйте без Direct</span>
-          </div>
+          <div class="about__fact"><strong>Суми та область</strong><span>Виїжджаю на зйомки</span></div>
+          <div class="about__fact"><strong>До 5 днів</strong><span>Обробка фото</span></div>
+          <div class="about__fact"><strong>Online-галерея</strong><span>Зручна передача</span></div>
+          <div class="about__fact"><strong>Онлайн-запис</strong><span>Без переписок у Direct</span></div>
         </div>
-        <div style="margin-top:32px">
-          <button class="btn btn--gold" onclick="scrollToBooking()">Забронювати зйомку</button>
+        <div style="margin-top:28px">
+          <button class="btn btn--gold" onclick="gotoBooking()">Забронювати зйомку</button>
         </div>
       </div>
     </div>
@@ -892,215 +914,171 @@ option{background:var(--bg);color:var(--white)}
 </section>
 
 <!-- ══════ HOW IT WORKS ══════ -->
-<section class="section how" id="how">
+<section class="sec how" id="how">
   <div class="wrap">
-    <div class="sr" style="max-width:560px;margin-bottom:56px">
+    <div class="sr" style="max-width:500px;margin-bottom:44px">
       <span class="lbl">Як це працює</span>
       <h2 class="h2">4 кроки до готових фото</h2>
     </div>
     <div class="how__steps">
       <div class="step sr">
-        <div class="step__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-          </svg>
-        </div>
+        <div class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
         <div class="step__title">Обираєте дату</div>
-        <div class="step__text">Заповнюєте форму на сайті, обираєте зручний день у вбудованому календарі та тип зйомки.</div>
+        <div class="step__text">Заповнюєте форму на сайті, обираєте зручний день у календарі та тип зйомки.</div>
       </div>
-      <div class="step sr sr-d1">
-        <div class="step__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-        </div>
+      <div class="step sr d1">
+        <div class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
         <div class="step__title">Підтвердження</div>
-        <div class="step__text">Я пишу вам у Telegram або телефоную протягом кількох годин, щоб уточнити деталі зйомки.</div>
+        <div class="step__text">Пишу у Telegram або телефоную протягом кількох годин, щоб уточнити деталі.</div>
       </div>
-      <div class="step sr sr-d2">
-        <div class="step__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
-          </svg>
-        </div>
+      <div class="step sr d2">
+        <div class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
         <div class="step__title">Проводимо зйомку</div>
-        <div class="step__text">У домовлений час і місці — я фотографую живі емоції та справжні моменти вашої події.</div>
+        <div class="step__text">У домовлений час і місці — фотографую живі емоції та справжні моменти.</div>
       </div>
-      <div class="step sr sr-d3">
-        <div class="step__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-          </svg>
-        </div>
+      <div class="step sr d3">
+        <div class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
         <div class="step__title">Отримуєте фото</div>
-        <div class="step__text">Протягом 5 днів надсилаю посилання на вашу персональну онлайн-галерею з готовими фотографіями.</div>
+        <div class="step__text">Протягом 5 днів — посилання на вашу персональну онлайн-галерею.</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ══════ GALLERY ══════ -->
-<section class="section" id="gallery">
+<section class="sec" id="gallery">
   <div class="wrap">
-    <div class="sr" style="max-width:560px;margin-bottom:48px">
+    <div class="sr" style="max-width:520px;margin-bottom:36px">
       <span class="lbl">Портфоліо</span>
       <h2 class="h2">Мої роботи</h2>
     </div>
-    <div class="gallery__tabs sr">
-      <button class="gtab on" onclick="gt(this,'all')">Всі роботи</button>
-      <button class="gtab" onclick="gt(this,'wedding')">Весілля</button>
-      <button class="gtab" onclick="gt(this,'grad')">Випускні</button>
-      <button class="gtab" onclick="gt(this,'portrait')">Портрет</button>
+    <div class="gtabs sr">
+      <button class="gtab on"  onclick="gt(this)">Всі роботи</button>
+      <button class="gtab"     onclick="gt(this)">Весілля</button>
+      <button class="gtab"     onclick="gt(this)">Випускні</button>
+      <button class="gtab"     onclick="gt(this)">Портрет</button>
+      <button class="gtab"     onclick="gt(this)">Сім'я</button>
     </div>
-    <!-- All works grid -->
-    <div class="gallery__grid sr" id="all">
-      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Ваше фото</p></div><span class="gi__cat">Весілля</span><div class="gi__ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div></div>
-      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Ваше фото</p></div><span class="gi__cat">Портрет</span><div class="gi__ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div></div>
-      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Ваше фото</p></div><span class="gi__cat">Випускні</span><div class="gi__ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div></div>
-      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Ваше фото</p></div><span class="gi__cat">Сім'я</span><div class="gi__ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div></div>
-      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Ваше фото</p></div><span class="gi__cat">Весілля</span><div class="gi__ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div></div>
-      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Ваше фото</p></div><span class="gi__cat">Хрещення</span><div class="gi__ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div></div>
-      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Ваше фото</p></div><span class="gi__cat">Портрет</span><div class="gi__ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div></div>
-      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Ваше фото</p></div><span class="gi__cat">Сім'я</span><div class="gi__ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div></div>
+    <div class="gallery__grid sr">
+      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Фото</p></div><span class="gi__cat">Весілля</span></div>
+      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Фото</p></div><span class="gi__cat">Портрет</span></div>
+      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Фото</p></div><span class="gi__cat">Випускні</span></div>
+      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Фото</p></div><span class="gi__cat">Сім'я</span></div>
+      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Фото</p></div><span class="gi__cat">Весілля</span></div>
+      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Фото</p></div><span class="gi__cat">Хрещення</span></div>
+      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Фото</p></div><span class="gi__cat">Портрет</span></div>
+      <div class="gi"><div class="gi__ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Фото</p></div><span class="gi__cat">Сім'я</span></div>
     </div>
   </div>
 </section>
 
 <!-- ══════ PRICING ══════ -->
-<section class="section pricing" id="pricing">
+<section class="sec pricing" id="pricing">
   <div class="wrap">
-    <div class="sr" style="max-width:560px;margin-bottom:56px;text-align:center;margin-left:auto;margin-right:auto">
+    <div class="sr" style="max-width:520px;margin:0 auto 44px;text-align:center">
       <span class="lbl">Вартість</span>
       <h2 class="h2">Прозорі ціни</h2>
-      <p style="font-size:.88rem;color:var(--muted);line-height:1.9;margin-top:12px">Без прихованих доплат. Ціна — за зйомку, не за фотографії. Ви отримуєте всі якісні кадри.</p>
+      <p style="font-size:.85rem;color:var(--muted);line-height:1.85;margin-top:10px">Без прихованих доплат. Ціна — за зйомку. Ви отримуєте всі якісні кадри.</p>
     </div>
     <div class="pricing__grid">
       <div class="pkg sr">
         <div class="pkg__name">Міні</div>
-        <div class="pkg__price"><span>від</span> [X]<span style="font-size:1rem">грн</span></div>
-        <div class="pkg__duration">1–1.5 год зйомки</div>
-        <div class="pkg__divider"></div>
-        <ul class="pkg__features">
-          <li class="pkg__feature">Портрет / індивідуальна зйомка</li>
-          <li class="pkg__feature">Обробка до 30 кадрів</li>
-          <li class="pkg__feature">Передача через онлайн-галерею</li>
-          <li class="pkg__feature">Готові фото до 5 днів</li>
+        <div class="pkg__price"><sup>від</sup> [X]<span style="font-size:.9rem"> грн</span></div>
+        <div class="pkg__dur">1–1.5 год зйомки</div>
+        <div class="pkg__div"></div>
+        <ul class="pkg__feats">
+          <li class="pkg__feat">Портрет / індивідуальна зйомка</li>
+          <li class="pkg__feat">Обробка до 30 кадрів</li>
+          <li class="pkg__feat">Онлайн-галерея</li>
+          <li class="pkg__feat">Готово до 5 днів</li>
         </ul>
-        <div class="pkg__cta">
-          <button class="btn btn--outline" onclick="scrollToBooking()" style="width:100%;justify-content:center">Забронювати</button>
-        </div>
+        <div class="pkg__cta"><button class="btn btn--outline" onclick="gotoBooking()" style="width:100%">Забронювати</button></div>
       </div>
-      <div class="pkg pkg--star sr sr-d1">
+      <div class="pkg pkg--star sr d1">
         <div class="pkg__badge">Хіт</div>
         <div class="pkg__name">Стандарт</div>
-        <div class="pkg__price"><span>від</span> [X]<span style="font-size:1rem">грн</span></div>
-        <div class="pkg__duration">2–4 год зйомки</div>
-        <div class="pkg__divider"></div>
-        <ul class="pkg__features">
-          <li class="pkg__feature">Весілля / Випускний / Хрещення</li>
-          <li class="pkg__feature">Обробка до 100 кадрів</li>
-          <li class="pkg__feature">Персональна онлайн-галерея</li>
-          <li class="pkg__feature">Готові фото до 5 днів</li>
-          <li class="pkg__feature">Виїзд по Сумській обл.</li>
+        <div class="pkg__price"><sup>від</sup> [X]<span style="font-size:.9rem"> грн</span></div>
+        <div class="pkg__dur">2–4 год зйомки</div>
+        <div class="pkg__div"></div>
+        <ul class="pkg__feats">
+          <li class="pkg__feat">Весілля / Випускний / Хрещення</li>
+          <li class="pkg__feat">Обробка до 100 кадрів</li>
+          <li class="pkg__feat">Персональна онлайн-галерея</li>
+          <li class="pkg__feat">Готово до 5 днів</li>
+          <li class="pkg__feat">Виїзд по Сумській обл.</li>
         </ul>
-        <div class="pkg__cta">
-          <button class="btn btn--gold" onclick="scrollToBooking()" style="width:100%;justify-content:center">Забронювати</button>
-        </div>
+        <div class="pkg__cta"><button class="btn btn--gold" onclick="gotoBooking()" style="width:100%">Забронювати</button></div>
       </div>
-      <div class="pkg sr sr-d2">
+      <div class="pkg sr d2">
         <div class="pkg__name">Повний день</div>
-        <div class="pkg__price"><span>від</span> [X]<span style="font-size:1rem">грн</span></div>
-        <div class="pkg__duration">Від 6 год зйомки</div>
-        <div class="pkg__divider"></div>
-        <ul class="pkg__features">
-          <li class="pkg__feature">Весілля повний день</li>
-          <li class="pkg__feature">Необмежена кількість кадрів</li>
-          <li class="pkg__feature">Два локації включено</li>
-          <li class="pkg__feature">Персональна галерея</li>
-          <li class="pkg__feature">Пріоритетна обробка 3 дні</li>
+        <div class="pkg__price"><sup>від</sup> [X]<span style="font-size:.9rem"> грн</span></div>
+        <div class="pkg__dur">6+ год зйомки</div>
+        <div class="pkg__div"></div>
+        <ul class="pkg__feats">
+          <li class="pkg__feat">Весілля повний день</li>
+          <li class="pkg__feat">Необмежена кількість кадрів</li>
+          <li class="pkg__feat">Два локації включено</li>
+          <li class="pkg__feat">Персональна галерея</li>
+          <li class="pkg__feat">Пріоритетна обробка 3 дні</li>
         </ul>
-        <div class="pkg__cta">
-          <button class="btn btn--outline" onclick="scrollToBooking()" style="width:100%;justify-content:center">Забронювати</button>
-        </div>
+        <div class="pkg__cta"><button class="btn btn--outline" onclick="gotoBooking()" style="width:100%">Забронювати</button></div>
       </div>
     </div>
-    <p class="sr" style="text-align:center;font-size:.78rem;color:rgba(255,255,255,.2);margin-top:24px">
-      * Точна вартість залежить від типу та тривалості зйомки. Уточнюйте при бронюванні.
+    <p class="sr" style="text-align:center;font-size:.72rem;color:rgba(255,255,255,.18);margin-top:18px">
+      * Точна вартість уточнюється при бронюванні.
     </p>
   </div>
 </section>
 
 <!-- ══════ BOOKING ══════ -->
-<section class="section booking" id="booking">
+<section class="sec booking" id="booking">
   <div class="wrap">
     <div class="booking__grid">
-      <!-- Left info -->
+      <!-- info -->
       <div class="sr">
         <span class="lbl">Онлайн-запис</span>
-        <h2 class="h2" style="margin-bottom:20px">Забронюйте<br/>свою дату</h2>
-        <p>
-          Обирайте зручний день у календарі — без довгих переписок у Direct. Після заявки я зв'яжусь для підтвердження деталей.
-        </p>
+        <h2 class="h2" style="margin-bottom:16px">Забронюйте<br/>свою дату</h2>
+        <p>Обирайте зручний день у календарі — без довгих переписок у Direct. Після заявки зв'яжусь для підтвердження.</p>
         <div class="usp">
           <div class="usp__item">
-            <div class="usp__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-            <div class="usp__text">
-              <strong>Вибір дати онлайн</strong>
-              <span>Бачите зайняті та вільні дати одразу в календарі</span>
-            </div>
+            <div class="usp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <div class="usp__text"><strong>Вибір дати онлайн</strong><span>Бачите зайняті та вільні дати одразу в календарі</span></div>
           </div>
           <div class="usp__item">
-            <div class="usp__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </div>
-            <div class="usp__text">
-              <strong>Відповідь протягом кількох годин</strong>
-              <span>Підтверджую запис у Telegram або по телефону</span>
-            </div>
+            <div class="usp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div class="usp__text"><strong>Відповідь протягом кількох годин</strong><span>Підтверджую запис у Telegram або по телефону</span></div>
           </div>
           <div class="usp__item">
-            <div class="usp__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            </div>
-            <div class="usp__text">
-              <strong>Фото через 5 днів</strong>
-              <span>Отримуєте посилання на персональну онлайн-галерею</span>
-            </div>
+            <div class="usp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div class="usp__text"><strong>Фото через 5 днів</strong><span>Посилання на персональну онлайн-галерею</span></div>
           </div>
           <div class="usp__item">
-            <div class="usp__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <div class="usp__text">
-              <strong>Виїзд по Сумській області</strong>
-              <span>Суми, Охтирка, Конотоп, Ромни та інші міста</span>
-            </div>
+            <div class="usp__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="usp__text"><strong>Виїзд по Сумській області</strong><span>Суми, Охтирка, Конотоп, Ромни та інші</span></div>
           </div>
         </div>
       </div>
 
-      <!-- Booking form -->
-      <div class="sr sr-d1">
+      <!-- form -->
+      <div class="sr d1">
         <div class="bform" id="bform">
           <div id="bfields">
-            <h3 class="bform__title">Форма бронювання</h3>
-            <p class="bform__sub">Заповніть форму — я зв'яжусь для підтвердження</p>
+            <div class="bform__title">Форма бронювання</div>
+            <p class="bform__sub">Заповніть — зв'яжусь для підтвердження</p>
 
             <div class="fg-row">
               <div class="fg">
-                <label class="fl">Ваше ім'я *</label>
-                <input class="fi" type="text" placeholder="Ім'я" id="bname"/>
+                <label class="fl" for="bname">Ваше ім'я *</label>
+                <input class="fi" type="text" id="bname" placeholder="Ім'я" autocomplete="given-name"/>
               </div>
               <div class="fg">
-                <label class="fl">Телефон *</label>
-                <input class="fi" type="tel" placeholder="+38 (0__) ___-__-__" id="bphone"/>
+                <label class="fl" for="bphone">Телефон *</label>
+                <input class="fi" type="tel" id="bphone" placeholder="+38 (0__) ___-__-__" autocomplete="tel"/>
               </div>
             </div>
 
             <div class="fg">
-              <label class="fl">Тип зйомки</label>
+              <label class="fl" for="btype">Тип зйомки</label>
               <select class="fs" id="btype">
                 <option value="" disabled selected>Оберіть тип зйомки...</option>
                 <option>Весільна зйомка</option>
@@ -1114,27 +1092,31 @@ option{background:var(--bg);color:var(--white)}
 
             <div class="fg">
               <label class="fl">Оберіть дату</label>
-              <div class="d-nav">
-                <button type="button" onclick="prevM()">&larr;</button>
-                <span id="dmonth"></span>
-                <button type="button" onclick="nextM()">&rarr;</button>
+              <div class="d-wrap">
+                <div class="d-nav">
+                  <button class="d-nav-btn" type="button" onclick="prevM()" aria-label="Попередній місяць">&#8592;</button>
+                  <span id="dmonth"></span>
+                  <button class="d-nav-btn" type="button" onclick="nextM()" aria-label="Наступний місяць">&#8594;</button>
+                </div>
+                <div class="d-heads">
+                  <div class="d-hd">Пн</div><div class="d-hd">Вт</div><div class="d-hd">Ср</div>
+                  <div class="d-hd">Чт</div><div class="d-hd">Пт</div>
+                  <div class="d-hd" style="color:rgba(200,169,110,.4)">Сб</div>
+                  <div class="d-hd" style="color:rgba(200,169,110,.4)">Нд</div>
+                </div>
+                <div class="date-grid" id="dgrid"></div>
               </div>
-              <div class="d-head-row" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px">
-                <div class="d-head">Пн</div><div class="d-head">Вт</div><div class="d-head">Ср</div>
-                <div class="d-head">Чт</div><div class="d-head">Пт</div><div class="d-head">Сб</div><div class="d-head">Нд</div>
-              </div>
-              <div class="date-grid" id="dgrid"></div>
               <input type="hidden" id="bdate"/>
             </div>
 
             <div class="fg">
-              <label class="fl">Instagram або Telegram</label>
-              <input class="fi" type="text" placeholder="@your_handle (необов'язково)"/>
+              <label class="fl" for="bhandle">Instagram або Telegram</label>
+              <input class="fi" type="text" id="bhandle" placeholder="@your_handle (необов'язково)" autocomplete="off"/>
             </div>
 
             <div class="fg">
-              <label class="fl">Деталі (локація, кількість людей...)</label>
-              <textarea class="ft" placeholder="Будь-яка додаткова інформація..."></textarea>
+              <label class="fl" for="bnote">Деталі (локація, кількість людей...)</label>
+              <textarea class="ft" id="bnote" placeholder="Будь-яка додаткова інформація..."></textarea>
             </div>
 
             <label class="ck">
@@ -1143,8 +1125,8 @@ option{background:var(--bg);color:var(--white)}
               <span class="ck-txt">Погоджуюсь на обробку персональних даних та умови співпраці</span>
             </label>
 
-            <button type="button" class="btn btn--gold" style="width:100%;justify-content:center;padding:18px" onclick="submitBooking()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <button type="button" class="btn btn--gold" style="width:100%;min-height:56px" onclick="submitB()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               Забронювати дату
             </button>
           </div>
@@ -1154,7 +1136,7 @@ option{background:var(--bg);color:var(--white)}
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
             </svg>
             <h4>Заявку надіслано!</h4>
-            <p id="sucmsg">Дякую! Зв'яжусь з вами найближчим часом для підтвердження зйомки.</p>
+            <p id="sucmsg">Дякую! Зв'яжусь для підтвердження зйомки найближчим часом.</p>
           </div>
         </div>
       </div>
@@ -1163,48 +1145,36 @@ option{background:var(--bg);color:var(--white)}
 </section>
 
 <!-- ══════ FAQ ══════ -->
-<section class="section" id="faq" style="background:var(--bg2)">
+<section class="sec" id="faq" style="background:var(--bg2)">
   <div class="wrap">
-    <div class="sr" style="max-width:560px;margin:0 auto 56px;text-align:center">
+    <div class="sr" style="max-width:520px;margin:0 auto 44px;text-align:center">
       <span class="lbl">FAQ</span>
       <h2 class="h2">Часті запитання</h2>
     </div>
     <div class="faq__inner sr">
       <div class="fq op" onclick="fq(this)">
-        <div class="fq__q">Скільки фото я отримаю?
-          <svg class="fq__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </div>
-        <div class="fq__a">Кількість залежить від типу зйомки. На міні-зйомці — від 30 оброблених кадрів, на стандарті — від 100, на повному дні весілля — необмежено. Точну кількість уточнюємо при бронюванні.</div>
+        <div class="fq__q">Скільки фото я отримаю?<svg class="fq__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="fq__a">Кількість залежить від типу зйомки. На міні — від 30 оброблених кадрів, на стандарті — від 100, на повному дні весілля — необмежено. Точну кількість уточнюємо при бронюванні.</div>
       </div>
       <div class="fq" onclick="fq(this)">
-        <div class="fq__q">Як я отримаю готові фотографії?
-          <svg class="fq__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </div>
-        <div class="fq__a">Я надсилаю посилання на вашу персональну онлайн-галерею. Ви можете переглядати та завантажувати фото в будь-який зручний час — без архівів та великих файлів у месенджерах.</div>
+        <div class="fq__q">Як я отримаю готові фотографії?<svg class="fq__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="fq__a">Надсилаю посилання на персональну онлайн-галерею. Переглядаєте та завантажуєте у зручний час — без архівів та великих файлів у месенджерах.</div>
       </div>
       <div class="fq" onclick="fq(this)">
-        <div class="fq__q">Чи виїжджаєте ви за місто?
-          <svg class="fq__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </div>
-        <div class="fq__a">Так, я працюю по Сумах та Сумській області. Виїзд до інших міст розглядається індивідуально. Вартість проїзду обговорюється при бронюванні.</div>
+        <div class="fq__q">Чи виїжджаєте за місто?<svg class="fq__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="fq__a">Так, працюю по Сумах та Сумській області. Виїзд до інших міст розглядається індивідуально. Вартість проїзду обговорюється при бронюванні.</div>
       </div>
       <div class="fq" onclick="fq(this)">
-        <div class="fq__q">Що буде, якщо погана погода на день зйомки?
-          <svg class="fq__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </div>
-        <div class="fq__a">Для вуличних зйомок ми домовляємось про резервну дату на випадок дощу. Повідомте мене заздалегідь — разом знайдемо вихід.</div>
+        <div class="fq__q">Що буде, якщо погода виявиться поганою?<svg class="fq__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="fq__a">Для вуличних зйомок домовляємось про резервну дату на випадок дощу. Повідомте заздалегідь — разом знайдемо вихід.</div>
       </div>
       <div class="fq" onclick="fq(this)">
-        <div class="fq__q">Коли потрібно сплатити за зйомку?
-          <svg class="fq__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </div>
-        <div class="fq__a">Бронюю дату при отриманні передоплати. Залишок сплачується у день зйомки або після неї — обговорюємо індивідуально.</div>
+        <div class="fq__q">Коли сплачувати за зйомку?<svg class="fq__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="fq__a">Бронюю дату при отриманні передоплати. Залишок сплачується у день зйомки або після — обговорюємо індивідуально.</div>
       </div>
       <div class="fq" onclick="fq(this)">
-        <div class="fq__q">Чи можу я замовити тільки конкретні фото?
-          <svg class="fq__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </div>
-        <div class="fq__a">Ціна зйомки включає певну кількість оброблених кадрів — ви отримуєте всі найкращі фото без доплат за кожне. Вибір конкретних кадрів для обробки обговорюється при замовленні.</div>
+        <div class="fq__q">Чи можу я вибрати конкретні кадри для обробки?<svg class="fq__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="fq__a">Так, цей момент обговорюємо при замовленні. Ви отримуєте всі якісні кадри без доплат за кожне фото.</div>
       </div>
     </div>
   </div>
@@ -1217,11 +1187,11 @@ option{background:var(--bg);color:var(--white)}
       <div>
         <div class="footer__logo">Юлія <span>Співак</span></div>
         <div class="footer__tagline">Фотограф · Суми та область</div>
-        <div class="footer__social" style="margin-top:16px">
-          <a class="footer__soc" href="https://instagram.com/yulia.spivak.photo" target="_blank" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <div class="footer__social" style="margin-top:14px">
+          <a class="fsoc" href="https://instagram.com/yulia.spivak.photo" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </a>
-          <a class="footer__soc" href="https://t.me/" target="_blank" aria-label="Telegram">
+          <a class="fsoc" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </a>
         </div>
@@ -1230,9 +1200,8 @@ option{background:var(--bg);color:var(--white)}
         <h5>Послуги</h5>
         <a href="#services">Весілля</a>
         <a href="#services">Випускні</a>
-        <a href="#services">Індивідуальні зйомки</a>
+        <a href="#services">Індивідуальні</a>
         <a href="#services">Сімейні зйомки</a>
-        <a href="#services">Хрещення та події</a>
       </div>
       <div class="footer__col">
         <h5>Навігація</h5>
@@ -1245,7 +1214,7 @@ option{background:var(--bg);color:var(--white)}
         <h5>Контакти</h5>
         <a href="https://instagram.com/yulia.spivak.photo" target="_blank">@yulia.spivak.photo</a>
         <a href="https://t.me/" target="_blank">Telegram</a>
-        <a href="#booking" onclick="scrollToBooking()">Забронювати зйомку →</a>
+        <a href="#booking" onclick="gotoBooking()">Забронювати зйомку →</a>
       </div>
     </div>
     <div class="footer__bottom">
@@ -1255,112 +1224,141 @@ option{background:var(--bg);color:var(--white)}
   </div>
 </footer>
 
+<!-- ══════ MOBILE BOTTOM BAR ══════ -->
+<div class="bottom-cta" id="btmcta">
+  <a class="bottom-cta__inst" href="https://instagram.com/yulia.spivak.photo" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    Instagram
+  </a>
+  <button class="btn btn--gold" onclick="gotoBooking()" style="flex:2">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Забронювати
+  </button>
+</div>
+
 <script>
-// Nav scroll
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>40));
+// ── No passive event violation fix
+// ── Nav scroll
+const NAV=document.getElementById('nav');
+window.addEventListener('scroll',()=>NAV.classList.toggle('s',scrollY>44),{passive:true});
 
-// Mobile menu
-const burger=document.getElementById('burger');
-const mob=document.getElementById('mob');
-const mobx=document.getElementById('mobx');
-burger.addEventListener('click',()=>mob.classList.add('on'));
-mobx.addEventListener('click',()=>mob.classList.remove('on'));
-function cm(){mob.classList.remove('on')}
+// ── Mobile menu
+const BURGER=document.getElementById('burger');
+const MOB=document.getElementById('mob');
+const MOBX=document.getElementById('mobx');
+function openMenu(){
+  MOB.classList.add('on');
+  BURGER.classList.add('open');
+  BURGER.setAttribute('aria-expanded','true');
+  document.body.style.overflow='hidden';
+}
+function cm(){
+  MOB.classList.remove('on');
+  BURGER.classList.remove('open');
+  BURGER.setAttribute('aria-expanded','false');
+  document.body.style.overflow='';
+}
+BURGER.addEventListener('click',()=>MOB.classList.contains('on')?cm():openMenu());
+MOBX.addEventListener('click',cm);
+// close on swipe down
+let ty=0;
+MOB.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+MOB.addEventListener('touchend',e=>{if(e.changedTouches[0].clientY-ty>60)cm()},{passive:true});
 
-// Scroll reveal
-const obs=new IntersectionObserver(es=>{
-  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
-},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.sr').forEach(el=>obs.observe(el));
+// ── Scroll reveal
+const OBS=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');OBS.unobserve(e.target)}})
+},{threshold:.06,rootMargin:'0px 0px -32px 0px'});
+document.querySelectorAll('.sr').forEach(el=>OBS.observe(el));
 
-// Scroll to booking
-function scrollToBooking(){
+// ── Go to booking
+function gotoBooking(){
+  cm();
   const el=document.getElementById('booking');
-  const top=el.getBoundingClientRect().top+scrollY-80;
-  window.scrollTo({top,behavior:'smooth'});
+  window.scrollTo({top:el.getBoundingClientRect().top+scrollY-72,behavior:'smooth'});
 }
 
-// Gallery tabs (same layout, just visual filter for demo)
-function gt(tab, id){
+// ── Gallery tabs (visual only in mockup)
+function gt(tab){
   document.querySelectorAll('.gtab').forEach(t=>t.classList.remove('on'));
   tab.classList.add('on');
-  // In production this would filter actual photos; in mockup all show same grid
 }
 
-// FAQ
+// ── FAQ accordion
 function fq(item){
-  const op=item.classList.contains('op');
+  const wasOpen=item.classList.contains('op');
   document.querySelectorAll('.fq.op').forEach(i=>i.classList.remove('op'));
-  if(!op)item.classList.add('op');
+  if(!wasOpen)item.classList.add('op');
 }
 
-// ── Mini calendar ──
-const UA_MONTHS=['Січень','Лютий','Березень','Квітень','Травень','Червень',
+// ── Calendar
+const UA_M=['Січень','Лютий','Березень','Квітень','Травень','Червень',
   'Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
-let cy=new Date().getFullYear();
-let cm2=new Date().getMonth();
-let selDate=null;
-// Demo: these days are "taken" (Mon=1...Sun=0 but we use date numbers)
-const taken=[5,12,19,26,3,10];
+let CY=new Date().getFullYear(),CM=new Date().getMonth();
+let SEL=null;
+const TAKEN=[5,12,19,26]; // demo booked days
 
 function renderCal(){
   const grid=document.getElementById('dgrid');
-  const label=document.getElementById('dmonth');
-  label.textContent=UA_MONTHS[cm2]+' '+cy;
-  const first=new Date(cy,cm2,1).getDay(); // 0=Sun
-  const start=first===0?6:first-1; // Mon-based
-  const days=new Date(cy,cm2+1,0).getDate();
+  document.getElementById('dmonth').textContent=UA_M[CM]+' '+CY;
+  const firstDay=new Date(CY,CM,1).getDay();
+  const offset=firstDay===0?6:firstDay-1;
+  const total=new Date(CY,CM+1,0).getDate();
+  const today=new Date(); today.setHours(0,0,0,0);
   grid.innerHTML='';
-  for(let i=0;i<start;i++){
-    const d=document.createElement('div');
-    d.className='d-cell empty';grid.appendChild(d);
+
+  for(let i=0;i<offset;i++){
+    const c=document.createElement('div');c.className='dc empty';grid.appendChild(c);
   }
-  for(let d=1;d<=days;d++){
-    const cell=document.createElement('div');
-    cell.className='d-cell';
-    cell.textContent=d;
-    const isToday=d===new Date().getDate()&&cm2===new Date().getMonth()&&cy===new Date().getFullYear();
-    const isPast=new Date(cy,cm2,d)<new Date(new Date().setHours(0,0,0,0));
-    if(isPast){cell.className='d-cell taken';cell.title='Минула дата';}
-    else if(taken.includes(d)){cell.className='d-cell taken';cell.title='Зайнято';}
-    else{
-      if(selDate&&selDate.d===d&&selDate.m===cm2&&selDate.y===cy)cell.classList.add('sel');
-      cell.addEventListener('click',()=>{
-        selDate={d,m:cm2,y:cy};
-        document.getElementById('bdate').value=`${d}.${cm2+1}.${cy}`;
+  for(let d=1;d<=total;d++){
+    const c=document.createElement('div');
+    const dt=new Date(CY,CM,d);
+    const past=dt<today;
+    const taken=TAKEN.includes(d);
+    if(past||taken){
+      c.className='dc '+(past?'past':'taken');
+      c.title=past?'Минула дата':'Зайнято';
+    } else {
+      c.className='dc clickable';
+      if(SEL&&SEL.d===d&&SEL.m===CM&&SEL.y===CY)c.classList.add('sel');
+      c.addEventListener('click',()=>{
+        SEL={d,m:CM,y:CY};
+        document.getElementById('bdate').value=`${d}.${CM+1}.${CY}`;
         renderCal();
       });
     }
-    grid.appendChild(cell);
+    c.textContent=d;
+    grid.appendChild(c);
   }
 }
-function prevM(){if(cm2===0){cm2=11;cy--;}else cm2--;renderCal();}
-function nextM(){if(cm2===11){cm2=0;cy++;}else cm2++;renderCal();}
+function prevM(){if(CM===0){CM=11;CY--;}else CM--;renderCal()}
+function nextM(){if(CM===11){CM=0;CY++;}else CM++;renderCal()}
 renderCal();
 
-// Form submit
-function submitBooking(){
+// ── Form submit
+function submitB(){
   const name=document.getElementById('bname').value.trim();
   const phone=document.getElementById('bphone').value.trim();
   const agree=document.getElementById('bagree').checked;
-  if(!name||!phone){alert('Будь ласка, вкажіть ім\'я та телефон.');return;}
-  if(!agree){alert('Будь ласка, погодьтесь з умовами.');return;}
+  if(!name||!phone){
+    alert('Будь ласка, вкажіть ім\'я та телефон.');return;
+  }
+  if(!agree){
+    alert('Будь ласка, погодьтесь з умовами.');return;
+  }
   const dateStr=document.getElementById('bdate').value;
   document.getElementById('bfields').style.display='none';
-  const suc=document.getElementById('bsuc');
-  suc.style.display='block';
-  document.getElementById('sucmsg').textContent=
-    dateStr
-      ? `Дякую, ${name}! Заявку на ${dateStr} надіслано. Зв'яжусь для підтвердження найближчим часом.`
-      : `Дякую, ${name}! Заявку надіслано. Зв'яжусь для підтвердження найближчим часом.`;
+  const suc=document.getElementById('bsuc');suc.style.display='block';
+  document.getElementById('sucmsg').textContent=dateStr
+    ?`Дякую, ${name}! Заявку на ${dateStr} надіслано. Зв'яжусь найближчим часом.`
+    :`Дякую, ${name}! Заявку надіслано. Зв'яжусь найближчим часом.`;
 }
 
-// Smooth anchor scroll
+// ── Smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
   a.addEventListener('click',function(e){
     const t=document.querySelector(this.getAttribute('href'));
-    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-80,behavior:'smooth'});}
+    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-72,behavior:'smooth'});}
   });
 });
 </script>
