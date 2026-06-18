@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Юлія Возняк — Навчання манікюру</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white:     #FFFFFF;
+      --off-white: #FAF8F5;
+      --beige-100: #F5F0EA;
+      --beige-200: #EDE6DC;
+      --beige-300: #D8CFBF;
+      --beige-400: #C4B89E;
+      --gold-100:  #F0E6C8;
+      --gold-200:  #D4AF6A;
+      --gold-300:  #B8942A;
+      --gold-400:  #9A7B20;
+      --black:     #1A1814;
+      --dark:      #2D2A25;
+      --gray:      #6B6660;
+      --light-gray:#9E9890;
+      --border:    #E8E2D8;
+      --shadow:    0 4px 32px rgba(26,24,20,.06);
+      --shadow-md: 0 8px 48px rgba(26,24,20,.10);
+      --radius:    4px;
+      --radius-lg: 12px;
+      --transition: .35s cubic-bezier(.4,0,.2,1);
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button, input, textarea, select { font-family: inherit; }
+
+    /* ─── Utility ─── */
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: 100px 0; }
+    .section--bg { background: var(--off-white); }
+    .section--dark { background: var(--black); color: var(--white); }
+    .label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 20px;
+    }
+    .h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -.01em;
+    }
+    .h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    .h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .section-header { max-width: 640px; margin-bottom: 64px; }
+    .divider {
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold-300);
+      margin: 20px 0;
+    }
+    .gold-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .gold-line::before, .gold-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold-200);
+      max-width: 60px;
+    }
+    .gold-line::after { display: none; }
+
+    /* ─── Buttons ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 18px 40px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn--gold {
+      background: var(--gold-300);
+      color: var(--white);
+    }
+    .btn--gold:hover { background: var(--gold-400); transform: translateY(-2px); }
+    .btn--outline {
+      background: transparent;
+      border: 1px solid var(--gold-300);
+      color: var(--gold-300);
+    }
+    .btn--outline:hover { background: var(--gold-300); color: var(--white); transform: translateY(-2px); }
+    .btn--dark {
+      background: var(--black);
+      color: var(--white);
+    }
+    .btn--dark:hover { background: var(--dark); transform: translateY(-2px); }
+    .btn--white {
+      background: var(--white);
+      color: var(--black);
+    }
+    .btn--white:hover { background: var(--beige-100); transform: translateY(-2px); }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* ─── Nav ─── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: var(--transition);
+    }
+    .nav.scrolled {
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav__logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+    .nav__logo span { color: var(--gold-300); }
+    .nav__links {
+      display: flex;
+      gap: 36px;
+    }
+    .nav__links a {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--dark);
+      transition: color var(--transition);
+      opacity: .75;
+    }
+    .nav__links a:hover { color: var(--gold-300); opacity: 1; }
+    .nav__cta { display: flex; gap: 12px; align-items: center; }
+    .nav__burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav__burger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--dark);
+      transition: var(--transition);
+    }
+
+    /* ─── Mobile Nav ─── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--white);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--dark);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--gold-300); }
+    .mobile-menu__close {
+      position: absolute;
+      top: 24px; right: 24px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--dark);
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      background: var(--beige-100);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(212,175,106,.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero__content {
+      padding: 120px 0 80px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .hero__eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold-300);
+    }
+    .hero__eyebrow span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+    }
+    .hero__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 5vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--black);
+      margin-bottom: 24px;
+    }
+    .hero__title em {
+      font-style: italic;
+      color: var(--gold-300);
+    }
+    .hero__subtitle {
+      font-size: .95rem;
+      color: var(--gray);
+      line-height: 1.8;
+      max-width: 460px;
+      margin-bottom: 44px;
+    }
+    .hero__actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .hero__stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid var(--beige-300);
+    }
+    .hero__stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: var(--gold-300);
+      line-height: 1;
+    }
+    .hero__stat-label {
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--light-gray);
+      margin-top: 6px;
+    }
+    .hero__image {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .hero__image-wrap {
+      position: absolute;
+      inset: 0;
+      background: var(--beige-200);
+    }
+    .hero__photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.9) contrast(1.02);
+    }
+    .hero__photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: linear-gradient(160deg, var(--beige-200) 0%, var(--beige-300) 100%);
+    }
+    .hero__photo-placeholder svg {
+      width: 80px;
+      height: 80px;
+      opacity: .35;
+      color: var(--gold-300);
+    }
+    .hero__photo-placeholder p {
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--beige-400);
+    }
+    .hero__badge {
+      position: absolute;
+      bottom: 48px;
+      left: -28px;
+      background: var(--white);
+      padding: 20px 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero__badge-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--gold-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hero__badge-icon svg { width: 20px; height: 20px; color: var(--gold-300); }
+    .hero__badge-text strong { display: block; font-size: .9rem; font-weight: 600; color: var(--black); }
+    .hero__badge-text span  { font-size: .75rem; color: var(--light-gray); }
+
+    /* ─── About ─── */
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about__image-wrap {
+      position: relative;
+    }
+    .about__image {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      background: var(--beige-200);
+    }
+    .about__image-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(160deg, var(--beige-200) 0%, var(--beige-300) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .about__image-placeholder svg { width: 60px; height: 60px; opacity: .3; color: var(--gold-300); }
+    .about__image-placeholder p { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--beige-400); }
+    .about__accent-block {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--gold-300);
+      color: var(--white);
+      padding: 28px 32px;
+      text-align: center;
+    }
+    .about__accent-block strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .about__accent-block span { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+    .about__bio {
+      font-size: .95rem;
+      color: var(--gray);
+      line-height: 1.9;
+      margin: 24px 0 32px;
+    }
+    .about__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+    .about__tag {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border: 1px solid var(--border);
+      color: var(--gray);
+      transition: var(--transition);
+    }
+    .about__tag:hover { border-color: var(--gold-300); color: var(--gold-300); }
+    .about__achievements {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 32px;
+    }
+    .about__achievement {
+      background: var(--white);
+      padding: 24px;
+    }
+    .about__achievement-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--gold-300);
+      line-height: 1;
+    }
+    .about__achievement-label {
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      color: var(--light-gray);
+      margin-top: 4px;
+    }
+
+    /* ─── Courses ─── */
+    .courses__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .course-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .course-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .course-card--featured {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+    .course-card__header {
+      padding: 36px 36px 28px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .course-card--featured .course-card__header { border-color: rgba(255,255,255,.1); }
+    .course-card__icon {
+      width: 48px;
+      height: 48px;
+      background: var(--gold-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .course-card--featured .course-card__icon { background: rgba(212,175,106,.15); }
+    .course-card__icon svg { width: 22px; height: 22px; color: var(--gold-300); }
+    .course-card__badge {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      background: var(--gold-300);
+      color: var(--white);
+    }
+    .course-card__body { padding: 28px 36px; flex: 1; }
+    .course-card__features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .course-card__features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .85rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+    .course-card--featured .course-card__features li { color: rgba(255,255,255,.65); }
+    .course-card__features li::before {
+      content: '';
+      display: block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold-300);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .course-card__footer {
+      padding: 24px 36px 36px;
+      border-top: 1px solid var(--border);
+    }
+    .course-card--featured .course-card__footer { border-color: rgba(255,255,255,.1); }
+    .course-card__price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .course-card__price-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--gold-300);
+    }
+    .course-card__price-note { font-size: .75rem; color: var(--light-gray); }
+
+    /* ─── Program ─── */
+    .program__layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .program__modules { display: flex; flex-direction: column; gap: 2px; }
+    .program__module {
+      border: 1px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .program__module:hover { border-color: var(--gold-200); }
+    .program__module.active { border-color: var(--gold-300); }
+    .program__module-header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .program__module-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--gold-300);
+      width: 28px;
+      flex-shrink: 0;
+    }
+    .program__module-title {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--dark);
+      flex: 1;
+    }
+    .program__module-arrow {
+      width: 20px;
+      height: 20px;
+      color: var(--light-gray);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+    .program__module.active .program__module-arrow { transform: rotate(180deg); color: var(--gold-300); }
+    .program__module-body {
+      display: none;
+      padding: 0 24px 20px;
+    }
+    .program__module.active .program__module-body { display: block; }
+    .program__module-body p {
+      font-size: .85rem;
+      color: var(--gray);
+      line-height: 1.8;
+      padding-left: 44px;
+    }
+
+    .program__outcomes { display: flex; flex-direction: column; gap: 0; }
+    .program__outcomes-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 28px;
+    }
+    .program__outcome {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .program__outcome-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--gold-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .program__outcome-icon svg { width: 18px; height: 18px; color: var(--gold-300); }
+    .program__outcome-text strong { display: block; font-size: .9rem; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+    .program__outcome-text span  { font-size: .82rem; color: var(--gray); line-height: 1.6; }
+    .program__certificate {
+      margin-top: 36px;
+      padding: 28px 32px;
+      background: var(--beige-100);
+      border-left: 3px solid var(--gold-300);
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .program__certificate svg { width: 32px; height: 32px; color: var(--gold-300); flex-shrink: 0; }
+    .program__certificate strong { display: block; font-size: .9rem; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+    .program__certificate span { font-size: .82rem; color: var(--gray); }
+
+    /* ─── Gallery ─── */
+    .gallery__tabs {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 48px;
+      background: var(--beige-200);
+      padding: 4px;
+      width: fit-content;
+    }
+    .gallery__tab {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: var(--gray);
+      transition: var(--transition);
+    }
+    .gallery__tab.active {
+      background: var(--white);
+      color: var(--black);
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .gallery__grid--students {
+      display: none;
+    }
+    .gallery__grid.active { display: grid; }
+    .gallery__item {
+      aspect-ratio: 3/4;
+      background: var(--beige-200);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+    .gallery__item:first-child { grid-row: span 2; aspect-ratio: auto; }
+    .gallery__item:hover .gallery__overlay { opacity: 1; }
+    .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .gallery__item:hover img { transform: scale(1.06); }
+    .gallery__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26,24,20,.35);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery__overlay svg { width: 28px; height: 28px; color: var(--white); }
+    .gallery__placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(160deg, var(--beige-200) 0%, var(--beige-300) 100%);
+    }
+    .gallery__placeholder svg { width: 36px; height: 36px; opacity: .25; color: var(--gold-300); }
+    .gallery__placeholder span { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--beige-400); }
+
+    /* ─── Benefits ─── */
+    .benefits__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+    .benefit {
+      padding: 44px 32px;
+      border-right: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .benefit:last-child { border-right: none; }
+    .benefit:hover { background: var(--beige-100); }
+    .benefit__icon {
+      width: 52px;
+      height: 52px;
+      background: var(--gold-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .benefit__icon svg { width: 22px; height: 22px; color: var(--gold-300); }
+    .benefit__title { font-size: 1rem; font-weight: 600; color: var(--dark); margin-bottom: 12px; }
+    .benefit__text { font-size: .85rem; color: var(--gray); line-height: 1.8; }
+
+    /* ─── FAQ ─── */
+    .faq__list { display: flex; flex-direction: column; gap: 2px; max-width: 800px; margin: 0 auto; }
+    .faq__item {
+      border: 1px solid var(--border);
+      background: var(--white);
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .faq__item:hover { border-color: var(--gold-200); }
+    .faq__item.open { border-color: var(--gold-300); }
+    .faq__question {
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .faq__icon {
+      width: 24px;
+      height: 24px;
+      color: var(--light-gray);
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+    .faq__item.open .faq__icon { transform: rotate(45deg); color: var(--gold-300); }
+    .faq__answer {
+      display: none;
+      padding: 0 28px 24px;
+      font-size: .88rem;
+      color: var(--gray);
+      line-height: 1.9;
+    }
+    .faq__item.open .faq__answer { display: block; }
+
+    /* ─── Payment Block ─── */
+    .payment {
+      background: linear-gradient(135deg, var(--black) 0%, var(--dark) 100%);
+      color: var(--white);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .payment::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(212,175,106,.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .payment__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .payment__content .label { color: var(--gold-200); }
+    .payment__content .h2 { color: var(--white); margin-bottom: 20px; }
+    .payment__content p { color: rgba(255,255,255,.65); font-size: .95rem; line-height: 1.9; margin-bottom: 36px; }
+    .payment__options {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .payment__option {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .payment__option:hover { border-color: var(--gold-200); background: rgba(212,175,106,.08); }
+    .payment__option input[type="radio"] { display: none; }
+    .payment__option.selected { border-color: var(--gold-300); background: rgba(212,175,106,.12); }
+    .payment__option-radio {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .payment__option.selected .payment__option-radio {
+      border-color: var(--gold-300);
+      background: var(--gold-300);
+    }
+    .payment__option.selected .payment__option-radio::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--white);
+      border-radius: 50%;
+    }
+    .payment__option-info { flex: 1; }
+    .payment__option-name { font-size: .9rem; font-weight: 600; color: var(--white); }
+    .payment__option-price { font-size: .8rem; color: rgba(255,255,255,.5); margin-top: 2px; }
+    .payment__option-badge {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background: var(--gold-300);
+      color: var(--white);
+    }
+    .payment__security {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .payment__security svg { width: 18px; height: 18px; color: var(--gold-200); flex-shrink: 0; }
+    .payment__security span { font-size: .78rem; color: rgba(255,255,255,.5); line-height: 1.5; }
+    .payment__form-wrap {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      padding: 48px 40px;
+    }
+    .payment__form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+    .payment__installments {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .installment-card {
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.12);
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .installment-card:hover { border-color: var(--gold-300); }
+    .installment-card.active { border-color: var(--gold-300); background: rgba(212,175,106,.08); }
+    .installment-card__months { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 500; color: var(--gold-200); }
+    .installment-card__label { font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-top: 4px; }
+    .installment-card__amount { font-size: .85rem; font-weight: 500; color: rgba(255,255,255,.7); margin-top: 8px; }
+
+    /* ─── Application Form ─── */
+    .application { padding: 100px 0; background: var(--beige-100); }
+    .application__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .application__info .label { margin-bottom: 16px; }
+    .application__info .h2 { margin-bottom: 20px; }
+    .application__info p { font-size: .95rem; color: var(--gray); line-height: 1.9; margin-bottom: 36px; }
+    .application__features { display: flex; flex-direction: column; gap: 16px; }
+    .application__feature { display: flex; gap: 14px; align-items: flex-start; }
+    .application__feature-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--gold-300);
+      border-radius: 50%;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+    .application__feature-text { font-size: .88rem; color: var(--gray); line-height: 1.7; }
+    .application__feature-text strong { color: var(--dark); font-weight: 600; }
+
+    .form {
+      background: var(--white);
+      padding: 48px 44px;
+      box-shadow: var(--shadow);
+    }
+    .form__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .form__subtitle { font-size: .82rem; color: var(--light-gray); margin-bottom: 32px; }
+    .form__group { margin-bottom: 20px; }
+    .form__label {
+      display: block;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+    .form__input,
+    .form__select,
+    .form__textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: .88rem;
+      color: var(--dark);
+      outline: none;
+      transition: border-color var(--transition);
+      appearance: none;
+    }
+    .form__input:focus,
+    .form__select:focus,
+    .form__textarea:focus { border-color: var(--gold-300); }
+    .form__input::placeholder,
+    .form__textarea::placeholder { color: var(--light-gray); }
+    .form__textarea { resize: vertical; min-height: 100px; }
+    .form__select-wrap { position: relative; }
+    .form__select-arrow {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      width: 16px;
+      height: 16px;
+      color: var(--light-gray);
+    }
+    .form__checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+    .form__checkbox input { display: none; }
+    .form__checkbox-box {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: var(--transition);
+    }
+    .form__checkbox input:checked + .form__checkbox-box {
+      background: var(--gold-300);
+      border-color: var(--gold-300);
+    }
+    .form__checkbox input:checked + .form__checkbox-box::after {
+      content: '';
+      width: 10px;
+      height: 6px;
+      border: 2px solid white;
+      border-top: none;
+      border-right: none;
+      transform: rotate(-45deg) translateY(-1px);
+    }
+    .form__checkbox-text { font-size: .8rem; color: var(--gray); line-height: 1.6; }
+    .form__checkbox-text a { color: var(--gold-300); text-decoration: underline; }
+    .form__success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .form__success svg { width: 56px; height: 56px; color: var(--gold-300); margin: 0 auto 16px; }
+    .form__success h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; margin-bottom: 8px; }
+    .form__success p { font-size: .88rem; color: var(--gray); }
+
+    /* ─── Contacts ─── */
+    .contacts__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+    }
+    .contact-card {
+      padding: 40px 32px;
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: var(--transition);
+    }
+    .contact-card:hover { box-shadow: var(--shadow); border-color: var(--gold-200); transform: translateY(-3px); }
+    .contact-card__icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-card__icon svg { width: 28px; height: 28px; }
+    .contact-card__icon--insta { color: #E1306C; background: #fde8f0; }
+    .contact-card__icon--tg    { color: #2AABEE; background: #e5f5fd; }
+    .contact-card__icon--phone { color: var(--gold-300); background: var(--gold-100); }
+    .contact-card__title  { font-size: 1rem; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+    .contact-card__handle { font-size: .88rem; color: var(--light-gray); margin-bottom: 20px; }
+
+    /* ─── Footer ─── */
+    .footer {
+      background: var(--black);
+      color: rgba(255,255,255,.45);
+      padding: 40px 0;
+      text-align: center;
+    }
+    .footer__logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .footer__logo span { color: var(--gold-200); }
+    .footer__text { font-size: .78rem; }
+    .footer__links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 16px 0;
+    }
+    .footer__links a {
+      font-size: .78rem;
+      color: rgba(255,255,255,.35);
+      transition: color var(--transition);
+    }
+    .footer__links a:hover { color: var(--gold-200); }
+
+    /* ─── Scroll-reveal Animation ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 1024px) {
+      .benefits__grid { grid-template-columns: repeat(2, 1fr); }
+      .benefit:nth-child(2) { border-right: none; }
+      .benefit { border-bottom: 1px solid var(--border); }
+      .benefit:nth-child(3), .benefit:nth-child(4) { border-bottom: none; }
+      .courses__grid { grid-template-columns: 1fr; gap: 16px; }
+      .contacts__grid { grid-template-columns: 1fr; gap: 16px; }
+      .gallery__grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .section { padding: 72px 0; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero__content { padding: 120px 0 56px; }
+      .hero__image { height: 60vw; min-height: 320px; position: relative; }
+      .hero__badge { left: 16px; bottom: 16px; }
+      .about__grid { grid-template-columns: 1fr; gap: 48px; }
+      .about__accent-block { right: 0; }
+      .program__layout { grid-template-columns: 1fr; gap: 48px; }
+      .payment__grid { grid-template-columns: 1fr; gap: 48px; }
+      .application__grid { grid-template-columns: 1fr; gap: 48px; }
+      .nav__links { display: none; }
+      .nav__cta .btn { display: none; }
+      .nav__burger { display: flex; }
+      .gallery__grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery__item:first-child { grid-row: span 1; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .section { padding: 56px 0; }
+      .about__achievements { grid-template-columns: 1fr 1fr; }
+      .benefits__grid { grid-template-columns: 1fr; }
+      .benefit { border-right: none; border-bottom: 1px solid var(--border); }
+      .benefit:last-child { border-bottom: none; }
+      .hero__stats { gap: 24px; flex-wrap: wrap; }
+      .form { padding: 32px 24px; }
+      .payment__form-wrap { padding: 32px 24px; }
+      .payment__installments { grid-template-columns: 1fr 1fr; }
+      .gallery__grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">Юлія <span>Возняк</span></a>
+      <div class="nav__links">
+        <a href="#about">Про мене</a>
+        <a href="#courses">Курси</a>
+        <a href="#program">Програма</a>
+        <a href="#gallery">Роботи</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacts">Контакти</a>
+      </div>
+      <div class="nav__cta">
+        <a href="#application" class="btn btn--gold">Записатися</a>
+        <button class="nav__burger" id="burger" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu__close" id="menuClose">&times;</button>
+  <a href="#about"    onclick="closeMobileMenu()">Про мене</a>
+  <a href="#courses"  onclick="closeMobileMenu()">Курси</a>
+  <a href="#program"  onclick="closeMobileMenu()">Програма</a>
+  <a href="#gallery"  onclick="closeMobileMenu()">Роботи</a>
+  <a href="#faq"      onclick="closeMobileMenu()">FAQ</a>
+  <a href="#application" onclick="closeMobileMenu()" style="color:var(--gold-300)">Записатися</a>
+  <a href="#contacts" onclick="closeMobileMenu()">Контакти</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero__content reveal">
+      <div class="hero__eyebrow">
+        <span>Школа манікюру</span>
+      </div>
+      <h1 class="hero__title">
+        Навчання манікюру<br />
+        з нуля до <em>професії</em>
+      </h1>
+      <p class="hero__subtitle">
+        20 років досвіду у сфері манікюру.<br />
+        Онлайн та офлайн навчання від практикуючого майстра.
+      </p>
+      <div class="hero__actions">
+        <a href="#application" class="btn btn--gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Записатися на курс
+        </a>
+        <a href="#courses" class="btn btn--outline">Переглянути курси</a>
+      </div>
+      <div class="hero__stats">
+        <div>
+          <div class="hero__stat-num">20+</div>
+          <div class="hero__stat-label">Років досвіду</div>
+        </div>
+        <div>
+          <div class="hero__stat-num">[  ]</div>
+          <div class="hero__stat-label">Учениць</div>
+        </div>
+        <div>
+          <div class="hero__stat-num">[  ]</div>
+          <div class="hero__stat-label">Курсів</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero__image">
+    <div class="hero__image-wrap">
+      <!-- Replace src with actual photo -->
+      <div class="hero__photo-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <p>Фото викладача</p>
+      </div>
+    </div>
+    <div class="hero__badge">
+      <div class="hero__badge-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 0 0 1.946-.806 3.42 3.42 0 0 1 4.438 0 3.42 3.42 0 0 0 1.946.806 3.42 3.42 0 0 1 3.138 3.138 3.42 3.42 0 0 0 .806 1.946 3.42 3.42 0 0 1 0 4.438 3.42 3.42 0 0 0-.806 1.946 3.42 3.42 0 0 1-3.138 3.138 3.42 3.42 0 0 0-1.946.806 3.42 3.42 0 0 1-4.438 0 3.42 3.42 0 0 0-1.946-.806 3.42 3.42 0 0 1-3.138-3.138 3.42 3.42 0 0 0-.806-1.946 3.42 3.42 0 0 1 0-4.438 3.42 3.42 0 0 0 .806-1.946 3.42 3.42 0 0 1 3.138-3.138z"/>
+        </svg>
+      </div>
+      <div class="hero__badge-text">
+        <strong>Сертифікат після навчання</strong>
+        <span>Офіційне підтвердження кваліфікації</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════════════════ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__image-wrap reveal">
+        <!-- Replace with actual photo -->
+        <div class="about__image-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <p>Фото викладача</p>
+        </div>
+        <div class="about__accent-block">
+          <strong>20</strong>
+          <span>Років у манікюрі</span>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <span class="label">Про мене</span>
+        <h2 class="h2">Юлія Возняк</h2>
+        <span class="divider"></span>
+        <p class="about__bio">
+          [Тут розміщується ваша особиста історія: як ви прийшли у сферу манікюру, що вас надихає, ваш шлях від майстра до викладача. Розкажіть про свій підхід до навчання та цінності, які ви передаєте ученицям.]
+        </p>
+        <div class="about__tags">
+          <span class="about__tag">Гель-лак</span>
+          <span class="about__tag">Акрил</span>
+          <span class="about__tag">Гель</span>
+          <span class="about__tag">Апаратний манікюр</span>
+          <span class="about__tag">Нейл-арт</span>
+          <span class="about__tag">Педикюр</span>
+        </div>
+        <div class="about__achievements">
+          <div class="about__achievement">
+            <div class="about__achievement-num">[&nbsp;]</div>
+            <div class="about__achievement-label">Учениць навчено</div>
+          </div>
+          <div class="about__achievement">
+            <div class="about__achievement-num">[&nbsp;]</div>
+            <div class="about__achievement-label">Місто / регіон</div>
+          </div>
+          <div class="about__achievement">
+            <div class="about__achievement-num">[&nbsp;]</div>
+            <div class="about__achievement-label">Курсів у програмі</div>
+          </div>
+          <div class="about__achievement">
+            <div class="about__achievement-num">2025</div>
+            <div class="about__achievement-label">Поточний набір</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     COURSES
+══════════════════════════════════════════════════════ -->
+<section class="section section--bg" id="courses">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Навчання</span>
+      <h2 class="h2">Оберіть свій формат навчання</h2>
+      <span class="divider"></span>
+      <p style="font-size:.95rem;color:var(--gray);line-height:1.9">
+        Три формати навчання для різних потреб та можливостей. Кожна програма розроблена з урахуванням сучасних стандартів індустрії краси.
+      </p>
+    </div>
+    <div class="courses__grid">
+
+      <!-- Індивідуальне -->
+      <div class="course-card reveal">
+        <div class="course-card__header">
+          <div class="course-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <h3 class="h3">Індивідуальне навчання</h3>
+          <p style="font-size:.85rem;color:var(--gray);margin-top:8px;line-height:1.7">
+            Персональний підхід, власний темп і максимум уваги від викладача.
+          </p>
+        </div>
+        <div class="course-card__body">
+          <ul class="course-card__features">
+            <li>Заняття один на один з викладачем</li>
+            <li>Гнучкий графік та темп навчання</li>
+            <li>Індивідуальна програма під ваші цілі</li>
+            <li>Матеріали та інструменти включено</li>
+            <li>Зворотний зв'язок після кожного заняття</li>
+          </ul>
+        </div>
+        <div class="course-card__footer">
+          <div class="course-card__price">
+            <span class="course-card__price-value">[Ціна] грн</span>
+            <span class="course-card__price-note">/ за курс</span>
+          </div>
+          <a href="#application" class="btn btn--dark" style="width:100%">Записатися</a>
+        </div>
+      </div>
+
+      <!-- Групове (featured) -->
+      <div class="course-card course-card--featured reveal reveal-delay-1">
+        <div class="course-card__header">
+          <div class="course-card__badge">Популярний</div>
+          <div class="course-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="h3" style="color:var(--white)">Групове навчання</h3>
+          <p style="font-size:.85rem;color:rgba(255,255,255,.6);margin-top:8px;line-height:1.7">
+            Навчання у міні-групі до 4 осіб. Атмосфера підтримки та обміну досвідом.
+          </p>
+        </div>
+        <div class="course-card__body">
+          <ul class="course-card__features">
+            <li>Міні-група до 4 учениць</li>
+            <li>Практика на моделях з першого заняття</li>
+            <li>Спільні воркшопи та розбір помилок</li>
+            <li>Сертифікат по завершенні</li>
+            <li>Чат підтримки в Telegram</li>
+          </ul>
+        </div>
+        <div class="course-card__footer">
+          <div class="course-card__price">
+            <span class="course-card__price-value">[Ціна] грн</span>
+            <span class="course-card__price-note">/ за курс</span>
+          </div>
+          <a href="#application" class="btn btn--gold" style="width:100%">Записатися</a>
+        </div>
+      </div>
+
+      <!-- Онлайн -->
+      <div class="course-card reveal reveal-delay-2">
+        <div class="course-card__header">
+          <div class="course-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3 class="h3">Онлайн навчання</h3>
+          <p style="font-size:.85rem;color:var(--gray);margin-top:8px;line-height:1.7">
+            Навчайтесь з будь-якої точки України. Відеоуроки + живий супровід.
+          </p>
+        </div>
+        <div class="course-card__body">
+          <ul class="course-card__features">
+            <li>Відеоуроки у власному темпі</li>
+            <li>Доступ до матеріалів 24/7</li>
+            <li>Перевірка домашніх завдань</li>
+            <li>Живі Q&A сесії з викладачем</li>
+            <li>Сертифікат після завершення</li>
+          </ul>
+        </div>
+        <div class="course-card__footer">
+          <div class="course-card__price">
+            <span class="course-card__price-value">[Ціна] грн</span>
+            <span class="course-card__price-note">/ за курс</span>
+          </div>
+          <a href="#application" class="btn btn--dark" style="width:100%">Записатися</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     PROGRAM
+══════════════════════════════════════════════════════ -->
+<section class="section" id="program">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Навчальна програма</span>
+      <h2 class="h2">Що ви опануєте на курсі</h2>
+      <span class="divider"></span>
+    </div>
+    <div class="program__layout">
+      <div class="program__modules reveal">
+        <div class="program__module active" onclick="toggleModule(this)">
+          <div class="program__module-header">
+            <span class="program__module-num">01</span>
+            <span class="program__module-title">Теорія та анатомія нігтя</span>
+            <svg class="program__module-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="program__module-body">
+            <p>Будова нігтьової пластини, типи нігтів, протипоказання, санітарія та гігієна. Підготовка до роботи з клієнтами.</p>
+          </div>
+        </div>
+        <div class="program__module" onclick="toggleModule(this)">
+          <div class="program__module-header">
+            <span class="program__module-num">02</span>
+            <span class="program__module-title">Апаратний та комбінований манікюр</span>
+            <svg class="program__module-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="program__module-body">
+            <p>Техніки безпечного видалення кутикули, робота з фрезами, догляд за шкірою навколо нігтя.</p>
+          </div>
+        </div>
+        <div class="program__module" onclick="toggleModule(this)">
+          <div class="program__module-header">
+            <span class="program__module-num">03</span>
+            <span class="program__module-title">Покриття гель-лаком</span>
+            <svg class="program__module-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="program__module-body">
+            <p>Підготовка нігтя, нанесення базового та верхнього покриття, техніки рівного нанесення, усунення типових помилок.</p>
+          </div>
+        </div>
+        <div class="program__module" onclick="toggleModule(this)">
+          <div class="program__module-header">
+            <span class="program__module-num">04</span>
+            <span class="program__module-title">Нарощування (гель / акрил)</span>
+            <svg class="program__module-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="program__module-body">
+            <p>Техніки нарощування на типси та форму, корекція, зняття, робота з різними матеріалами.</p>
+          </div>
+        </div>
+        <div class="program__module" onclick="toggleModule(this)">
+          <div class="program__module-header">
+            <span class="program__module-num">05</span>
+            <span class="program__module-title">Дизайн та нейл-арт</span>
+            <svg class="program__module-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="program__module-body">
+            <p>Базові техніки дизайну: омбре, мармур, геометрія, flower art. Роботи для портфоліо.</p>
+          </div>
+        </div>
+        <div class="program__module" onclick="toggleModule(this)">
+          <div class="program__module-header">
+            <span class="program__module-num">06</span>
+            <span class="program__module-title">Побудова бізнесу майстра</span>
+            <svg class="program__module-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="program__module-body">
+            <p>Ціноутворення послуг, залучення клієнтів через Instagram, ведення облікового запису, перші кроки у своїй справі.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <div class="program__outcomes">
+          <h3 class="program__outcomes-title">Що отримає учениця</h3>
+          <div class="program__outcome">
+            <div class="program__outcome-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </div>
+            <div class="program__outcome-text">
+              <strong>Практичні навички</strong>
+              <span>Відпрацювання кожної техніки на реальних моделях під контролем викладача</span>
+            </div>
+          </div>
+          <div class="program__outcome">
+            <div class="program__outcome-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+              </svg>
+            </div>
+            <div class="program__outcome-text">
+              <strong>Навчальні матеріали</strong>
+              <span>Методичні посібники, відеозаписи занять та шаблони для роботи</span>
+            </div>
+          </div>
+          <div class="program__outcome">
+            <div class="program__outcome-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div class="program__outcome-text">
+              <strong>Спільнота випускниць</strong>
+              <span>Закритий чат для підтримки та обміну досвідом після навчання</span>
+            </div>
+          </div>
+          <div class="program__outcome">
+            <div class="program__outcome-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <div class="program__outcome-text">
+              <strong>Готове портфоліо</strong>
+              <span>Набір фотографій виконаних робіт для Instagram та залучення клієнтів</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="program__certificate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="8" r="6"/>
+            <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+          </svg>
+          <div>
+            <strong>Сертифікат після завершення</strong>
+            <span>Документ, що підтверджує ваш рівень кваліфікації та право на ведення практики.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     GALLERY
+══════════════════════════════════════════════════════ -->
+<section class="section section--bg" id="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Портфоліо</span>
+      <h2 class="h2">Роботи та результати</h2>
+      <span class="divider"></span>
+    </div>
+    <div class="gallery__tabs reveal">
+      <button class="gallery__tab active" onclick="switchTab(this, 'works')">Роботи викладача</button>
+      <button class="gallery__tab" onclick="switchTab(this, 'students')">Роботи учениць</button>
+    </div>
+
+    <div class="gallery__grid active" id="tab-works">
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Фото роботи</span></div></div>
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Фото роботи</span></div></div>
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Фото роботи</span></div></div>
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Фото роботи</span></div></div>
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Фото роботи</span></div></div>
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Фото роботи</span></div></div>
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Фото роботи</span></div></div>
+    </div>
+
+    <div class="gallery__grid gallery__grid--students" id="tab-students">
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Робота учениці</span></div></div>
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Робота учениці</span></div></div>
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Робота учениці</span></div></div>
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Робота учениці</span></div></div>
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Робота учениці</span></div></div>
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Робота учениці</span></div></div>
+      <div class="gallery__item"><div class="gallery__placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Робота учениці</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     BENEFITS
+══════════════════════════════════════════════════════ -->
+<section class="section" id="benefits">
+  <div class="container">
+    <div class="section-header reveal" style="margin-bottom:48px">
+      <span class="label">Переваги</span>
+      <h2 class="h2">Чому навчаються у Юлії</h2>
+      <span class="divider"></span>
+    </div>
+    <div class="benefits__grid reveal">
+      <div class="benefit">
+        <div class="benefit__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <h4 class="benefit__title">Підтримка 24/7</h4>
+        <p class="benefit__text">Закритий Telegram-чат для учениць, де ви отримуєте відповіді на запитання та підтримку спільноти.</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </div>
+        <h4 class="benefit__title">Максимум практики</h4>
+        <p class="benefit__text">Від першого заняття — робота на реальних моделях. Теорія закріплюється лише через практику.</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <h4 class="benefit__title">Перевірка ДЗ</h4>
+        <p class="benefit__text">Кожне домашнє завдання перевіряється особисто. Детальний відгук та рекомендації щодо покращення.</p>
+      </div>
+      <div class="benefit">
+        <div class="benefit__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="8" r="6"/>
+            <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+          </svg>
+        </div>
+        <h4 class="benefit__title">Сертифікат</h4>
+        <p class="benefit__text">Офіційний сертифікат після успішного завершення курсу, що підтверджує вашу кваліфікацію.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════════════ -->
+<section class="section section--bg" id="faq">
+  <div class="container">
+    <div class="section-header reveal" style="margin:0 auto 56px;text-align:center;max-width:640px">
+      <span class="label">Відповіді на питання</span>
+      <h2 class="h2">Часті запитання</h2>
+      <span class="divider" style="margin:20px auto"></span>
+    </div>
+    <div class="faq__list reveal">
+      <div class="faq__item open" onclick="toggleFaq(this)">
+        <div class="faq__question">
+          Чи потрібен досвід для вступу на курс?
+          <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq__answer">
+          Ні. Курс розроблений як для повних початківців, так і для тих, хто вже має базові навички та хоче вдосконалитись. Програма адаптується під ваш рівень.
+        </div>
+      </div>
+      <div class="faq__item" onclick="toggleFaq(this)">
+        <div class="faq__question">
+          Які матеріали та інструменти потрібні?
+          <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq__answer">
+          Для офлайн-навчання базові матеріали надаються. Список необхідних інструментів ви отримаєте після запису. При онлайн-навчанні надається список рекомендованих матеріалів.
+        </div>
+      </div>
+      <div class="faq__item" onclick="toggleFaq(this)">
+        <div class="faq__question">
+          Скільки тривають курси?
+          <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq__answer">
+          Тривалість залежить від формату навчання. Детальну інформацію щодо кожного курсу ви отримаєте після консультації або залишивши заявку.
+        </div>
+      </div>
+      <div class="faq__item" onclick="toggleFaq(this)">
+        <div class="faq__question">
+          Чи можна платити частинами?
+          <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq__answer">
+          Так. Ми пропонуємо зручну оплату частинами. Уточніть умови при записі — ми підберемо варіант, який вам підходить.
+        </div>
+      </div>
+      <div class="faq__item" onclick="toggleFaq(this)">
+        <div class="faq__question">
+          Чи виходять учениці на клієнтів після навчання?
+          <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq__answer">
+          Так. Програма побудована так, щоб після завершення навчання ви могли впевнено обслуговувати клієнтів і будувати власний бізнес. Ми також розбираємо тему залучення клієнтів у рамках курсу.
+        </div>
+      </div>
+      <div class="faq__item" onclick="toggleFaq(this)">
+        <div class="faq__question">
+          Як проходить онлайн-навчання?
+          <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="faq__answer">
+          Ви отримуєте доступ до платформи з відеоуроками, виконуєте завдання, надсилаєте фото для перевірки. Раз на тиждень — жива Q&A сесія з викладачем у Zoom.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     PAYMENT BLOCK
+══════════════════════════════════════════════════════ -->
+<section class="payment" id="payment">
+  <div class="container">
+    <div class="payment__grid">
+      <div class="payment__content reveal">
+        <span class="label">Оплата курсу</span>
+        <h2 class="h2">Оплатіть курс онлайн</h2>
+        <span class="divider"></span>
+        <p>
+          Зручна онлайн-оплата картою, а також можливість розстрочки. Зафіксуйте місце в групі зараз — набір обмежений.
+        </p>
+        <div class="payment__options">
+          <label class="payment__option selected" onclick="selectPayment(this)">
+            <div class="payment__option-radio"></div>
+            <div class="payment__option-info">
+              <div class="payment__option-name">Індивідуальне навчання</div>
+              <div class="payment__option-price">[Ціна] грн — повна вартість</div>
+            </div>
+          </label>
+          <label class="payment__option" onclick="selectPayment(this)">
+            <div class="payment__option-radio"></div>
+            <div class="payment__option-info">
+              <div class="payment__option-name">Групове навчання</div>
+              <div class="payment__option-price">[Ціна] грн — повна вартість</div>
+            </div>
+            <span class="payment__option-badge">Хіт</span>
+          </label>
+          <label class="payment__option" onclick="selectPayment(this)">
+            <div class="payment__option-radio"></div>
+            <div class="payment__option-info">
+              <div class="payment__option-name">Онлайн навчання</div>
+              <div class="payment__option-price">[Ціна] грн — повна вартість</div>
+            </div>
+          </label>
+        </div>
+        <div class="payment__security">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>Захищена оплата. Після підтвердження оплати ви миттєво отримаєте доступ або підтвердження місця в групі.</span>
+        </div>
+      </div>
+
+      <div class="payment__form-wrap reveal reveal-delay-1">
+        <h3 class="payment__form-title">Оберіть план оплати</h3>
+        <div class="payment__installments">
+          <div class="installment-card active" onclick="selectInstallment(this)">
+            <div class="installment-card__months">1x</div>
+            <div class="installment-card__label">Повна оплата</div>
+            <div class="installment-card__amount">[Ціна] грн</div>
+          </div>
+          <div class="installment-card" onclick="selectInstallment(this)">
+            <div class="installment-card__months">2x</div>
+            <div class="installment-card__label">Два платежі</div>
+            <div class="installment-card__amount">[Ціна/2] грн × 2</div>
+          </div>
+          <div class="installment-card" onclick="selectInstallment(this)">
+            <div class="installment-card__months">3x</div>
+            <div class="installment-card__label">Три платежі</div>
+            <div class="installment-card__amount">[Ціна/3] грн × 3</div>
+          </div>
+          <div class="installment-card" onclick="selectInstallment(this)">
+            <div class="installment-card__months">6x</div>
+            <div class="installment-card__label">Розстрочка</div>
+            <div class="installment-card__amount">[Ціна/6] грн × 6</div>
+          </div>
+        </div>
+        <a href="#application" class="btn btn--gold" style="width:100%;justify-content:center;font-size:11px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Перейти до оплати
+        </a>
+        <p style="font-size:.74rem;color:rgba(255,255,255,.3);text-align:center;margin-top:16px;line-height:1.6">
+          Натискаючи кнопку, ви погоджуєтесь з умовами договору оферти.<br/>
+          Оплата через захищений шлюз.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     APPLICATION FORM
+══════════════════════════════════════════════════════ -->
+<section class="application" id="application">
+  <div class="container">
+    <div class="application__grid">
+      <div class="application__info reveal">
+        <span class="label">Запис на навчання</span>
+        <h2 class="h2">Залишити заявку</h2>
+        <span class="divider"></span>
+        <p>
+          Залиште заявку — ми зв'яжемось з вами протягом години, відповімо на всі запитання та допоможемо обрати найкращий формат навчання.
+        </p>
+        <div class="application__features">
+          <div class="application__feature">
+            <div class="application__feature-dot"></div>
+            <div class="application__feature-text">
+              <strong>Безкоштовна консультація</strong> перед записом — з'ясуємо ваш рівень та цілі
+            </div>
+          </div>
+          <div class="application__feature">
+            <div class="application__feature-dot"></div>
+            <div class="application__feature-text">
+              <strong>Без тиску та нав'язування</strong> — ви самі приймаєте рішення
+            </div>
+          </div>
+          <div class="application__feature">
+            <div class="application__feature-dot"></div>
+            <div class="application__feature-text">
+              <strong>Місця обмежені</strong> — набір відкритий до заповнення групи
+            </div>
+          </div>
+          <div class="application__feature">
+            <div class="application__feature-dot"></div>
+            <div class="application__feature-text">
+              <strong>Відповідь протягом години</strong> у робочий час
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <div class="form" id="applicationForm">
+          <h3 class="form__title">Заявка на навчання</h3>
+          <p class="form__subtitle">Заповніть форму — і ми зв'яжемося з вами найближчим часом</p>
+          <div id="formFields">
+            <div class="form__group">
+              <label class="form__label">Ваше ім'я *</label>
+              <input class="form__input" type="text" placeholder="Наприклад, Марія" required />
+            </div>
+            <div class="form__group">
+              <label class="form__label">Номер телефону *</label>
+              <input class="form__input" type="tel" placeholder="+38 (0__) ___ __ __" required />
+            </div>
+            <div class="form__group">
+              <label class="form__label">Instagram або Telegram</label>
+              <input class="form__input" type="text" placeholder="@username (необов'язково)" />
+            </div>
+            <div class="form__group">
+              <label class="form__label">Формат навчання</label>
+              <div class="form__select-wrap">
+                <select class="form__select">
+                  <option value="" disabled selected>Оберіть формат...</option>
+                  <option>Індивідуальне навчання</option>
+                  <option>Групове навчання</option>
+                  <option>Онлайн навчання</option>
+                  <option>Ще не визначилась</option>
+                </select>
+                <svg class="form__select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+            <div class="form__group">
+              <label class="form__label">Ваш досвід та запит</label>
+              <textarea class="form__textarea" placeholder="Розкажіть коротко: чи є досвід, що хочете навчитися, які цілі..."></textarea>
+            </div>
+            <label class="form__checkbox">
+              <input type="checkbox" id="agree" />
+              <span class="form__checkbox-box"></span>
+              <span class="form__checkbox-text">
+                Я погоджуюсь на обробку персональних даних та ознайомлена з <a href="#">політикою конфіденційності</a>
+              </span>
+            </label>
+            <button type="button" class="btn btn--gold" style="width:100%;justify-content:center" onclick="submitForm()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Надіслати заявку
+            </button>
+          </div>
+          <div class="form__success" id="formSuccess">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <h4>Заявку надіслано!</h4>
+            <p>Ми зв'яжемось з вами найближчим часом. Очікуйте повідомлення у телефоні.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     CONTACTS
+══════════════════════════════════════════════════════ -->
+<section class="section section--bg" id="contacts">
+  <div class="container">
+    <div class="section-header reveal" style="margin:0 auto 56px;text-align:center;max-width:560px">
+      <span class="label">Контакти</span>
+      <h2 class="h2">Зв'яжіться зі мною</h2>
+      <span class="divider" style="margin:20px auto"></span>
+      <p style="font-size:.9rem;color:var(--gray);line-height:1.9">
+        Напишіть в зручний месенджер — відповідаю особисто.
+      </p>
+    </div>
+    <div class="contacts__grid reveal">
+      <div class="contact-card">
+        <div class="contact-card__icon contact-card__icon--insta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </div>
+        <h4 class="contact-card__title">Instagram</h4>
+        <p class="contact-card__handle">@[ваш_instagram]</p>
+        <a href="https://instagram.com/" target="_blank" class="btn btn--outline" style="font-size:10px;padding:12px 28px">
+          Написати
+        </a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card__icon contact-card__icon--tg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </div>
+        <h4 class="contact-card__title">Telegram</h4>
+        <p class="contact-card__handle">@[ваш_telegram]</p>
+        <a href="https://t.me/" target="_blank" class="btn btn--outline" style="font-size:10px;padding:12px 28px">
+          Написати
+        </a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card__icon contact-card__icon--phone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <h4 class="contact-card__title">Телефон</h4>
+        <p class="contact-card__handle">[+38 0__ ___ __ __]</p>
+        <a href="tel:" class="btn btn--outline" style="font-size:10px;padding:12px 28px">
+          Подзвонити
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__logo">Юлія <span>Возняк</span></div>
+    <div class="footer__links">
+      <a href="#about">Про мене</a>
+      <a href="#courses">Курси</a>
+      <a href="#program">Програма</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contacts">Контакти</a>
+    </div>
+    <p class="footer__text">© 2025 Юлія Возняк. Школа манікюру. Всі права захищені.</p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════════ -->
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuClose = document.getElementById('menuClose');
+  burger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // FAQ accordion
+  function toggleFaq(item) {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq__item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Program modules
+  function toggleModule(module) {
+    const isActive = module.classList.contains('active');
+    document.querySelectorAll('.program__module.active').forEach(m => m.classList.remove('active'));
+    if (!isActive) module.classList.add('active');
+  }
+
+  // Gallery tabs
+  function switchTab(tab, id) {
+    document.querySelectorAll('.gallery__tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('.gallery__grid').forEach(g => {
+      g.classList.remove('active');
+      g.style.display = 'none';
+    });
+    const target = document.getElementById('tab-' + id);
+    target.style.display = 'grid';
+    target.classList.add('active');
+  }
+
+  // Payment options
+  function selectPayment(option) {
+    document.querySelectorAll('.payment__option').forEach(o => o.classList.remove('selected'));
+    option.classList.add('selected');
+  }
+
+  // Installment cards
+  function selectInstallment(card) {
+    document.querySelectorAll('.installment-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+  }
+
+  // Form submit
+  function submitForm() {
+    const agree = document.getElementById('agree');
+    if (!agree.checked) {
+      agree.closest('label').style.outline = '2px solid #E53E3E';
+      setTimeout(() => agree.closest('label').style.outline = 'none', 2000);
+      return;
+    }
+    document.getElementById('formFields').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // Smooth anchor scroll with offset
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
